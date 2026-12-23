@@ -9,7 +9,7 @@
   addEventListener('scroll', scrollState, {passive:true});
   scrollState();
 
-  if (motion) {
+  if (motion && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach((entry, i) => {
         if (!entry.isIntersecting) return;
@@ -18,7 +18,7 @@
         observer.unobserve(entry.target);
       });
     });
-    all('.heading,.story,article,form,.credentials,.facts,.terminal').forEach(el=>observer.observe(el));
+    all('.heading,.story,article,form,.milestones li,.facts,.terminal').forEach(el=>observer.observe(el));
   }
   function select(items, active) {
     items.forEach(el=>el.setAttribute('aria-pressed',el===active));
@@ -42,28 +42,7 @@
     dialog.onclick=e=>{if(e.target===dialog && !dialog.matches(':hover'))dialog.close()};
   });
 
-  const cards=all('.credentials a');
-  let center=0;
-  function draw(wall=false){
-    select([$('#wall'),$('#carousel')],wall?$('#wall'):$('#carousel'));
-    $('.credentials').classList.toggle('wall',wall);
-    $('.arrows').hidden=wall;
-    cards.forEach((card,i)=>{
-      const position=(i-center+cards.length+1)%cards.length;
-      card.hidden=!wall && position>2;
-      card.style.order=wall?0:position;
-      card.classList.toggle('chosen',!wall && position===1);
-    });
-    $('.arrows span').textContent=(center+1)+' / '+cards.length;
-  }
-  $('#wall').onclick=()=>draw(true);
-  $('#carousel').onclick=()=>draw();
-  all('.arrows button').forEach((button,i)=>button.onclick=()=>{
-    center=(center+(i?1:-1)+cards.length)%cards.length;
-    draw();
-  });
-  draw();
-
+  all('[data-close-contact]').forEach(link=>link.onclick=()=>link.closest('dialog').close());
   const days=Object.entries(snapshot);
   const format=day=>new Date(day+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',dateStyle:'medium'});
   const range=format(days[0][0])+' – '+format(days.at(-1)[0]);

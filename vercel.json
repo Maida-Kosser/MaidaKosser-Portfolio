@@ -1,5 +1,5 @@
 {
-  "functions": {"api/contact.js":{"maxDuration":60}},
+  "functions": {"api/contact.js":{"maxDuration":120}},
   "headers": [{"source":"/(.*)","headers":[
     {"key":"X-Content-Type-Options","value":"nosniff"},
     {"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},

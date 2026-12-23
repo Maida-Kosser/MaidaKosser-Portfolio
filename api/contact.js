@@ -9,7 +9,7 @@ module.exports = async function contact(req, res) {
     return reject(405,'POST required.');
   }
   if(!/^application\/json\b/i.test(req.headers['content-type']||''))return reject(415,'JSON required.');
-  if(req.headers.origin && req.headers.origin!=='https://'+req.headers.host) return reject(403,'Invalid origin.');
+  if(req.headers.origin && req.headers.origin!=='https://'+req.headers.host && !(process.env.VERCEL!=='1' && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.origin) && req.headers.origin==='http://'+req.headers.host)) return reject(403,'Invalid origin.');
   if(Number(req.headers['content-length'])>16000)return reject(413,'Message too long.');
   const body=req.body||{};
   const valid=(key,min,max)=>typeof body[key]==='string' && body[key].trim().length>=min && body[key].length<=max;
@@ -24,10 +24,10 @@ module.exports = async function contact(req, res) {
   const entry=recent.get(ip)||{count:0,until:now+60000};
   recent.set(ip,entry);
   if(++entry.count>3)return reject(429,'Please wait a minute before trying again.');
-  const fallback='Could not confirm delivery. Email maidakosser01@gmail.com directly.';
+  const fallback='The mail service is unavailable.';
   try {
     const response=await fetch(destination,{
-      method:'POST',signal:AbortSignal.timeout(53000),
+      method:'POST',signal:AbortSignal.timeout(110000),
       headers:{Accept:'application/json','Content-Type':'application/json',Referer:'https://maidakosser-portfolio.vercel.app/'},
       body:JSON.stringify({name:body.name.trim(),email:body.email,_replyto:body.email,
         _subject:'Portfolio | '+body.subject.trim(),message:body.message.trim(),_template:'table'})
@@ -35,5 +35,5 @@ module.exports = async function contact(req, res) {
     const result=await response.json();
     if(!response.ok || ![true,'true'].includes(result.success))return reject(502,fallback);
     return res.status(200).json({ok:true});
-  } catch {return reject(503,'Delivery is unconfirmed. Your message may already be in my inbox. Please wait before trying again or email maidakosser01@gmail.com.')}
+  } catch {return reject(503,'The mail service did not respond in time.')}
 };

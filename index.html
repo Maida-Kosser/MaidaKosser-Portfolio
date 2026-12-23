@@ -7,55 +7,98 @@
 <meta name="description" content="Explore Maida Kosser’s web and mobile projects, from solar monitoring dashboards to point-of-sale software.">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="styles/sections.css">
+<link rel="stylesheet" href="styles/profile.css">
 </head>
 <body id="home">
-<div id="intro" hidden role="status" aria-label="Loading portfolio">
-<div class="panel"></div><div class="panel"></div>
-<div class="splash"><b>&lt;/&gt;</b><div id="letters"></div>MERN Stack Developer
-<div class="track"><div></div></div><div class="count">Loading <span>0%</span></div></div>
-</div>
-<header><div id="progress"></div><div class="wrap bar">
-<a class="brand" href="#home"><b>&lt;/&gt;</b> Maida Kosser</a>
-<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><details><summary>Skills ﹀</summary><div><a href="#skills">Tech Skills</a><a href="#education">Education</a><a href="#achievements">Achievements</a></div></details><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+<div class="wash" aria-hidden="true"></div><canvas id="silk" aria-hidden="true"></canvas>
+<div id="intro" hidden aria-hidden="true"><div class="signature">MK<span>✦</span></div><div class="intro-name">Maida Kosser</div><div class="ink"></div></div>
+<header><div class="wrap bar">
+<a class="brand" href="#home" aria-label="Maida Kosser home"><b>MK</b> Maida Kosser</a>
+<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#achievements">Certificates</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 <button id="theme" aria-label="Switch color theme">☾</button>
-<a class="notes-link" href="#notes">▤ Notes</a><a class="btn" href="#contact">✧ &nbsp; Let’s Talk →</a>
+<a class="resume" href="#contact">Let’s talk ↗</a>
 <button id="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">☰</button>
-</div></header>
+</div><div id="progress"></div></header>
 <main class="wrap">
-<section class="hero">
-<div>
-<span class="badge">Web &amp; mobile development</span>
-<h1>Hi, I’m <em>Maida Kosser</em></h1>
-<h3>MERN stack developer building web and mobile apps with React, React Native and Node.js</h3>
-<div class="type">I craft <span id="words">responsive interfaces</span><span class="caret"></span></div>
-<p>I turn complex data into screens people can understand at a glance. I work across the stack, from mobile dashboards and accessible forms to REST APIs and MongoDB.</p>
-<div class="actions"><a class="btn" href="Maida-Kosser.pdf" download>Download Resume &nbsp; ⤓</a><a class="btn outline" href="#contact">Contact Me &nbsp; ✉</a>
-<a class="icon" aria-label="GitHub" href="https://github.com/Maida-Kosser"><svg width="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.6 0C17 4.9 18 5.2 18 5.2c.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.4.7 1 .7 2v3.1c0 .3.2.7.8.6A11 11 0 0 0 12 1"/></svg></a>
-<a class="icon" aria-label="LinkedIn" href="https://www.linkedin.com/in/maida-kosser/">in</a>
-<a class="icon" aria-label="View projects" href="#projects">↗</a></div>
+<section class="hero" aria-labelledby="title">
+<div class="lead">
+<span class="location"><span>✦</span> Software Engineer &nbsp; · &nbsp; Pakistan</span>
+<h1 id="title">Hi, I’m <em>Maida Kosser</em></h1>
+<h2>MERN Stack &amp; React Native Developer</h2>
+<p>I build web and mobile apps with React, Node.js and MongoDB. I led frontend development for <a href="#project-solar">SolarIQ</a>, bringing live solar readings and billing into one dashboard.</p>
+<div class="actions">
+<a class="btn" href="#projects">View projects <span>↓</span></a>
+<a class="outline" href="Maida-Kosser.pdf" download>Download CV <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
 </div>
-<div class="orbit" aria-hidden="true">
-<img src="avatar.png" alt="">
-<div class="ring"><i class="react"><svg viewBox="-12 -12 24 24" width="40" fill="none" stroke="currentColor"><ellipse rx="11" ry="4"/><ellipse rx="11" ry="4" transform="rotate(60)"/><ellipse rx="11" ry="4" transform="rotate(120)"/><circle r="1.7" fill="currentColor"/></svg></i>
-<i class="ts"><strong>TS</strong></i><i class="js"><strong>JS</strong></i>
-<i class="mongo"><svg width="36" viewBox="0 0 40 44"><path fill="#21ac63" d="M20 0Q-2 24 19 39L20 44L21 39Q42 24 20 0"/><path stroke="white" d="M20 40V15"/></svg></i>
-<i><span>Node</span></i><i><span>HTML</span></i><i><span>≈</span></i><i><span>Git</span></i></div>
-</div><a class="scroll" href="#about">Scroll<br>﹀</a>
+<div class="socials">
+<a href="https://github.com/Maida-Kosser"><img src="assets/icons/github.png" alt="">GitHub ↗</a>
+<a href="https://www.linkedin.com/in/maida-kosser/"><b>in</b>LinkedIn ↗</a>
+</div></div>
+<div class="portrait">
+<div class="photo"><img src="assets/portrait.png" alt="Maida Kosser" fetchpriority="high"></div>
+<div class="satellites" aria-hidden="true">
+<span style="--n:0"><img src="assets/icons/react.png" alt=""></span>
+<span style="--n:1"><img src="assets/icons/nodejs.png" alt=""></span>
+<span style="--n:2"><img src="assets/icons/mongodb.png" alt=""></span>
+<span style="--n:3"><img src="assets/icons/typescript.png" alt=""></span>
+<span style="--n:4"><img src="assets/icons/javascript.png" alt=""></span>
+<span style="--n:5"><img src="assets/icons/figma.png" alt=""></span>
+</div>
+</div>
+
 </section>
-<section id="about"><div class="heading"><small>✧ &nbsp; Get to know me</small><h2>About <em>Me</em></h2><p>Software engineer, frontend developer and curious learner.</p></div>
-<div class="split story"><div>
-<p>Hello! I’m <strong>Maida Kosser</strong>, a software engineer working across web and mobile. I like building interfaces that make a complicated task feel straightforward.</p>
-<p>For <strong>SolarIQ</strong>, I led frontend development on a dashboard that brings solar output and billing into one place. With LabLink, I worked on a different problem — helping people book a lab test from their phone.</p>
-<p>My work also includes API development, software testing and technical documentation. I care about what happens after the first click, especially when data is missing or a request fails.</p>
-<blockquote>My favourite part of a project is turning a long list of requirements into a screen that makes sense.</blockquote>
-</div><figure><img src="assets/about.webp" alt="Maida Kosser" loading="lazy"><span>⌘ &nbsp; MERN Stack Developer</span><span>⚛ &nbsp; React Native</span><span>✦ &nbsp; Software Engineering</span></figure></div>
-<div class="facts"><div>3.7 / 4 <small>University CGPA</small></div><div>3 <small>Internships</small></div><div>8 <small>Certificates</small></div></div>
-<h3 class="sub">Work <em>Experience</em></h3><div class="jobs">
-<article><small>Oct 2025 – Jan 2026</small><h3>U Devs</h3>MERN Stack Developer Intern</article>
-<article><small>Sep – Oct 2025</small><h3>CodeAlpha</h3>Frontend Developer Intern</article>
-<article><small>Sep – Oct 2025</small><h3>Elevvo Pathways</h3>Frontend Web Development Intern</article>
-</div></section>
-<section id="skills"><div class="heading"><small>✧ &nbsp; My skills</small><h2>Skills &amp; <em>Technologies</em></h2><p>The tools I use to design, develop and test web and mobile applications.</p></div>
+<section id="about"><div class="heading"><small>01 / My background</small><h2>About <em>me</em></h2>
+<p class="about-line">I build <span id="specialty">mobile apps and web dashboards.</span></p></div>
+<div class="story">
+<figure class="bio-photo">
+<img src="assets/about.webp" width="460" height="460" alt="Maida Kosser">
+<span>⌘ &nbsp; MERN stack</span><span>⚛ &nbsp; React Native</span><span>✦ &nbsp; GIFT University</span>
+</figure>
+<div>
+<p>I graduated in Software Engineering from <strong>GIFT University</strong> with a 3.7/4.0 CGPA. I’ve completed three internships in frontend and MERN stack development.</p>
+<p>My projects range from mobile lab bookings with <strong>LabLink</strong> to a point-of-sale system for retail teams. I enjoy translating a workflow into screens, connecting them to an API and testing how they behave.</p>
+
+<blockquote>When a request fails, the interface should tell people what happened and help them pick up where they left off.</blockquote>
+</div>
+</div>
+<div class="facts">
+<div>3.7 / 4<small>University CGPA</small></div>
+<div>3<small>Internships</small></div>
+<div>6<small>Featured projects</small></div>
+<div>8<small>Credentials</small></div>
+</div>
+<div class="about-actions"><a class="btn" href="#contact">Let’s talk ↗</a><a class="outline" href="#projects">See projects ↓</a></div>
+<div class="journey">
+<div><h3 class="rule-title"><span aria-hidden="true">↗</span> My development journey</h3>
+<ol class="milestones">
+<li><small>GIFT University</small><h4>Software engineering</h4><p>I learned to plan software before building it. For my point-of-sale project, I wrote requirements and designed the checkout flow in Figma.</p></li>
+<li><small>Sep – Oct 2025</small><h4>Frontend internships</h4><p>I worked as a Frontend Developer Intern at CodeAlpha and a Frontend Web Development Intern at Elevvo Pathways.</p></li>
+<li><small>Oct 2025 – Jan 2026</small><h4>MERN stack at U Devs</h4><p>My third internship took me from frontend work to full-stack development with MongoDB, Express, React and Node.js.</p></li>
+<li><small>SolarIQ</small><h4>Leading a mobile frontend</h4><p>I led frontend development for a mobile dashboard that lets solar users compare their power production and bills.</p></li>
+</ol></div>
+<aside class="editor" aria-label="Developer profile in TypeScript">
+<div class="editor-bar"><i></i><i></i><i></i>maida.ts</div>
+<pre><code><b>const</b> maida = {
+  role: <span>'Software Engineer'</span>,
+  basedIn: <span>'Gujranwala, PK'</span>,
+  tools: [
+    <span>'React'</span>, <span>'React Native'</span>,
+    <span>'TypeScript'</span>, <span>'Node.js'</span>
+  ],
+  currentProject: <span>'Store admin'</span>,
+  internships: <strong>3</strong>
+} <b>as const</b>;</code></pre>
+<a href="https://github.com/Maida-Kosser">Browse my GitHub ↗</a>
+</aside>
+</div>
+<details class="more-about"><summary>More about me</summary>
+<div><h4>What I look for in a good interface</h4><p>I pay attention to what happens when a screen has no data, a connection drops or someone needs to correct an entry. On a checkout screen, for example, a cashier should be able to change a quantity without restarting the sale.</p>
+<a href="#recommendations">Read a teammate’s recommendation ↗</a></div>
+</details>
+<div class="tool-heading"><h3>Tools I use</h3><button id="tools-toggle" aria-label="Pause tool animation" aria-pressed="false">Ⅱ</button></div>
+<div class="tool-belt"><div><div><span><img src="assets/icons/react.png" alt="" width="24" height="24">React</span><span><img src="assets/icons/typescript.png" alt="" width="24" height="24">TypeScript</span><span><img src="assets/icons/nodejs.png" alt="" width="24" height="24">Node.js</span><span><img src="assets/icons/reactnative.png" alt="" width="24" height="24">React Native</span><span><img src="assets/icons/mongodb.png" alt="" width="24" height="24">MongoDB</span><span><img src="assets/icons/graphql.png" alt="" width="24" height="24">GraphQL</span><span><img src="assets/icons/figma.png" alt="" width="24" height="24">Figma</span><span><img src="assets/icons/git.png" alt="" width="24" height="24">Git</span></div><div aria-hidden="true"><span><img src="assets/icons/react.png" alt="" width="24" height="24">React</span><span><img src="assets/icons/typescript.png" alt="" width="24" height="24">TypeScript</span><span><img src="assets/icons/nodejs.png" alt="" width="24" height="24">Node.js</span><span><img src="assets/icons/reactnative.png" alt="" width="24" height="24">React Native</span><span><img src="assets/icons/mongodb.png" alt="" width="24" height="24">MongoDB</span><span><img src="assets/icons/graphql.png" alt="" width="24" height="24">GraphQL</span><span><img src="assets/icons/figma.png" alt="" width="24" height="24">Figma</span><span><img src="assets/icons/git.png" alt="" width="24" height="24">Git</span></div></div></div>
+</section>
+<section id="skills"><div class="heading"><small>02 / Toolkit</small><h2>Technical <em>skills</em></h2></div>
 <div class="filters"><button data-group="0" aria-pressed="true"><span>⊞</span><strong>20</strong>All skills<small>Everything I use</small></button>
 <button data-group="1" aria-pressed="false"><span>▣</span><strong>7</strong>Frontend<small>Web &amp; mobile</small></button>
 <button data-group="2" aria-pressed="false"><span>▤</span><strong>8</strong>Backend &amp; data<small>APIs &amp; storage</small></button>
@@ -80,47 +123,129 @@
 <article data-category="3"><small>Tools &amp; design</small><img loading="lazy" src="assets/icons/postman.png" alt=""><h3>Postman</h3>API testing and debugging.</article>
 <article data-category="3"><small>Tools &amp; design</small><img loading="lazy" src="assets/icons/githubactions.png" alt=""><h3>GitHub Actions</h3>Automated checks and workflows.</article>
 <article data-category="3"><small>Tools &amp; design</small><img loading="lazy" src="assets/icons/vercel.png" alt=""><h3>Vercel</h3>Previews and production deployments.</article>
-</div></section><section id="education"><div class="heading"><small>✧ &nbsp; Academic journey</small><h2>Education &amp; <em>Learning</em></h2><p>My academic background and professional training.</p></div>
+</div>
+</section>
+<section id="education"><div class="heading"><small>03 / GIFT University</small><h2>Education &amp; <em>training</em></h2></div>
 <div class="tabs"><button aria-pressed="true" data-pane="professional">▣ Professional learning</button><button aria-pressed="false" data-pane="academic">◇ Academic background</button></div>
 <div class="jobs" id="professional"><article><small>COMPLETED · GOOGLE</small><h3>AI Essentials</h3>Using generative AI for everyday tasks, writing prompts and evaluating results.<a href="#achievements">View credentials →</a></article>
 <article><small>COMPLETED · GOOGLE</small><h3>Foundations of User Experience Design</h3>Understanding users, defining design problems and planning accessible experiences.<a href="#achievements">View credentials →</a></article></div>
-<div id="academic" hidden><article><small>GRADUATED · GIFT UNIVERSITY</small><h3>Software Engineering</h3>CGPA 3.7 / 4.00 · Software design, development, quality assurance and technical documentation.</article></div></section>
-<section id="projects"><div class="heading"><small>✧ &nbsp; Featured work</small><h2>My <em>Projects</em></h2><p>Explore each project to see the problem, tools and implementation.</p></div>
-<div class="work"><article><div class="preview p0" aria-hidden="true"><div><small>● ● ●　　SolarIQ</small><span>Energy today</span><strong>18.6 kWh</strong><span>Production · 7 days</span><u>▂▃▅▃▆▇▆▅▇▃▅</u></div></div>
-<div class="info"><small>Mobile dashboard</small><h3>SolarIQ</h3><p>Solar production and billing in one view.</p><div class="tags"><span>React Native</span><span>React</span><span>MongoDB</span></div><button data-open="project0">View project ↗</button></div>
-<dialog id="project0"><button aria-label="Close" data-close>×</button><small>Mobile dashboard</small><h3>SolarIQ</h3><p>I led frontend development for a solar monitoring app. Its dashboards connect changing energy readings to billing information, with a chatbot for follow-up questions.</p><a href="https://github.com/Solar-IQ/solariq-mobile">View repository ↗</a></dialog></article>
-<article><div class="preview p1" aria-hidden="true"><div><small>● ● ●　　Phishing Detection</small><span>URL scanner</span><strong>⌕  example.org</strong><span>Classification</span><u>✓  Analysis complete</u></div></div>
-<div class="info"><small>Machine learning</small><h3>Phishing Detection</h3><p>A URL classifier that checks links for phishing.</p><div class="tags"><span>React</span><span>Flask</span><span>Python</span></div><button data-open="project1">View project ↗</button></div>
-<dialog id="project1"><button aria-label="Close" data-close>×</button><small>Machine learning</small><h3>Phishing Detection</h3><p>Our team connected a React interface to a Flask API. The API passes a URL to a machine learning classifier and returns a prediction to the browser.</p><a href="https://github.com/Maida-Kosser/Phishing_Detection_System">View repository ↗</a></dialog></article>
-<article><div class="preview p2" aria-hidden="true"><div><small>● ● ●　　Point of Sale</small><span>New order</span><strong>3 items</strong><span>Order summary</span><u>■  ■  ■       Checkout →</u></div></div>
-<div class="info"><small>Web application</small><h3>Point of Sale</h3><p>Stock, checkout and receipts for retail teams.</p><div class="tags"><span>JavaScript</span><span>PHP</span><span>MySQL</span></div><button data-open="project2">View project ↗</button></div>
-<dialog id="project2"><button aria-label="Close" data-close>×</button><small>Web application</small><h3>Point of Sale</h3><p>This retail system brings product management, inventory, checkout and receipts together. A cashier can select items and complete a sale without switching tools.</p><a href="https://github.com/Maida-Kosser/Point-of-Sale-System">View repository ↗</a></dialog></article>
-<article><div class="preview p3" aria-hidden="true"><div><small>● ● ●　　LabLink</small><span>Appointments</span><strong>Lab test</strong><span>Choose a time</span><u>09:00   11:00   14:00</u></div></div>
-<div class="info"><small>Mobile application</small><h3>LabLink</h3><p>Book diagnostic lab tests from a phone.</p><div class="tags"><span>React Native</span><span>Firebase</span></div><button data-open="project3">View project ↗</button></div>
+<div id="academic" hidden><article><small>GRADUATED · GIFT UNIVERSITY</small><h3>Software Engineering</h3>CGPA 3.7 / 4.00 · Software design, development, quality assurance and technical documentation.</article></div>
+</section>
+<section id="achievements"><div class="heading"><small>04 / Credentials</small><h2>Achievements &amp; <em>certificates</em></h2>
+<p>Open a preview to read the credential or verify it with the issuer.</p></div>
+<div class="cert-grid" id="cert-grid">
+<article class="cert" data-note="Top Performer in the Generative AI Application Developer training programme.">
+<div class="cert-labels"><b>✦ Top Performer</b><span>Generative AI</span></div>
+<button type="button" class="cert-image" aria-label="Preview HEC Generative AI Training · Cohort 2" aria-haspopup="dialog">
+<img src="assets/credentials/certificate-02.jpg" alt="HEC Generative AI Training · Cohort 2" loading="lazy"><span aria-hidden="true">⤢</span></button>
+<div class="cert-info"><h3>HEC Generative AI Training · Cohort 2</h3><p><span>Pak Angels</span><span>Mar 2026</span></p>
+<div class="cert-actions"><button type="button" aria-haspopup="dialog">View details →</button>
+<a href="https://quiz.ideagist.com/ideagist-certificate?cert_hash=bc04b253634b7547" target="_blank" rel="noopener noreferrer" aria-label="Verify HEC Generative AI Training · Cohort 2 in a new tab">Verify ↗</a></div></div>
+</article>
+<article class="cert" data-note="Using AI tools for everyday work, writing prompts and reviewing generated results.">
+<div class="cert-labels"><span>AI</span></div>
+<button type="button" class="cert-image" aria-label="Preview Google AI Essentials" aria-haspopup="dialog">
+<img src="assets/credentials/certificate-03.png" alt="Google AI Essentials" loading="lazy"><span aria-hidden="true">⤢</span></button>
+<div class="cert-info"><h3>Google AI Essentials</h3><p><span>Google / Coursera</span><span>Aug 2025</span></p>
+<div class="cert-actions"><button type="button" aria-haspopup="dialog">View details →</button>
+<a href="https://www.coursera.org/account/accomplishments/verify/BPJ7XKWL1JUZ" target="_blank" rel="noopener noreferrer" aria-label="Verify Google AI Essentials in a new tab">Verify ↗</a></div></div>
+</article>
+<article class="cert" data-note="The user-centred design process, accessibility and the role of research in product design.">
+<div class="cert-labels"><span>UX design</span></div>
+<button type="button" class="cert-image" aria-label="Preview Foundations of User Experience (UX) Design" aria-haspopup="dialog">
+<img src="assets/credentials/certificate-07.png" alt="Foundations of User Experience (UX) Design" loading="lazy"><span aria-hidden="true">⤢</span></button>
+<div class="cert-info"><h3>Foundations of User Experience (UX) Design</h3><p><span>Google / Coursera</span><span>Jan 2024</span></p>
+<div class="cert-actions"><button type="button" aria-haspopup="dialog">View details →</button>
+<a href="https://coursera.org/share/bea06b8444a2558fc9672c05ec4ef234" target="_blank" rel="noopener noreferrer" aria-label="Verify Foundations of User Experience (UX) Design in a new tab">Verify ↗</a></div></div>
+</article>
+<article class="cert" data-note="Python syntax, variables, control flow and functions." hidden>
+<div class="cert-labels"><span>Programming</span></div>
+<button type="button" class="cert-image" aria-label="Preview Python for Beginners" aria-haspopup="dialog">
+<img src="assets/credentials/certificate-06.png" alt="Python for Beginners" loading="lazy"><span aria-hidden="true">⤢</span></button>
+<div class="cert-info"><h3>Python for Beginners</h3><p><span>Udemy</span><span>Oct 2024</span></p>
+<div class="cert-actions"><button type="button" aria-haspopup="dialog">View details →</button>
+<a href="https://www.udemy.com/certificate/UC-cba4c3d0-a5c8-4b35-a702-689c00405111/" target="_blank" rel="noopener noreferrer" aria-label="Verify Python for Beginners in a new tab">Verify ↗</a></div></div>
+</article>
+<article class="cert" data-note="A guided project on building and publishing a website with WordPress." hidden>
+<div class="cert-labels"><span>Web development</span></div>
+<button type="button" class="cert-image" aria-label="Preview Build a Free Website with WordPress" aria-haspopup="dialog">
+<img src="assets/credentials/certificate-05.png" alt="Build a Free Website with WordPress" loading="lazy"><span aria-hidden="true">⤢</span></button>
+<div class="cert-info"><h3>Build a Free Website with WordPress</h3><p><span>Coursera</span><span>Mar 2025</span></p>
+<div class="cert-actions"><button type="button" aria-haspopup="dialog">View details →</button>
+<a href="https://coursera.org/share/48295418d1b1d604a8ec1d7f294daab8" target="_blank" rel="noopener noreferrer" aria-label="Verify Build a Free Website with WordPress in a new tab">Verify ↗</a></div></div>
+</article>
+<article class="cert" data-note="A digital badge covering the foundations of artificial intelligence." hidden>
+<div class="cert-labels"><span>AI badge</span></div>
+<button type="button" class="cert-image" aria-label="Preview Google AI Fundamentals" aria-haspopup="dialog">
+<img src="assets/credentials/certificate-01.png" alt="Google AI Fundamentals" loading="lazy"><span aria-hidden="true">⤢</span></button>
+<div class="cert-info"><h3>Google AI Fundamentals</h3><p><span>Google / Credly</span><span></span></p>
+<div class="cert-actions"><button type="button" aria-haspopup="dialog">View details →</button>
+<a href="https://www.credly.com/badges/97d33dd8-e63c-422d-8266-06e8044122d5/linked_in_profile" target="_blank" rel="noopener noreferrer" aria-label="Verify Google AI Fundamentals in a new tab">Verify ↗</a></div></div>
+</article>
+<article class="cert" data-note="A guided project on organising and publishing a business blog." hidden>
+<div class="cert-labels"><span>Web development</span></div>
+<button type="button" class="cert-image" aria-label="Preview Use WordPress to Create a Blog for Your Business" aria-haspopup="dialog">
+<img src="assets/credentials/certificate-04.png" alt="Use WordPress to Create a Blog for Your Business" loading="lazy"><span aria-hidden="true">⤢</span></button>
+<div class="cert-info"><h3>Use WordPress to Create a Blog for Your Business</h3><p><span>Coursera</span><span></span></p>
+<div class="cert-actions"><button type="button" aria-haspopup="dialog">View details →</button>
+<a href="https://www.coursera.org/account/accomplishments/records/ZHNBX0ZNTC00" target="_blank" rel="noopener noreferrer" aria-label="Verify Use WordPress to Create a Blog for Your Business in a new tab">Verify ↗</a></div></div>
+</article>
+<article class="cert" data-note="A project-based course on creating and editing videos using InVideo." hidden>
+<div class="cert-labels"><span>Video editing</span></div>
+<button type="button" class="cert-image" aria-label="Preview Best Online Video Editor InVideo" aria-haspopup="dialog">
+<img src="assets/credentials/certificate-08.png" alt="Best Online Video Editor InVideo" loading="lazy"><span aria-hidden="true">⤢</span></button>
+<div class="cert-info"><h3>Best Online Video Editor InVideo</h3><p><span>Udemy</span><span>Oct 2023</span></p>
+<div class="cert-actions"><button type="button" aria-haspopup="dialog">View details →</button>
+<a href="https://www.udemy.com/certificate/UC-b7232883-f0a9-4ef9-ab7a-554dc93280f9/" target="_blank" rel="noopener noreferrer" aria-label="Verify Best Online Video Editor InVideo in a new tab">Verify ↗</a></div></div>
+</article>
+</div>
+<div class="about-actions"><button type="button" class="outline" id="show-certs" aria-controls="cert-grid" aria-expanded="false">View all credentials (8) ↓</button>
+<a href="https://www.linkedin.com/in/maida-kosser/details/certifications/">LinkedIn ↗</a></div>
+<dialog id="certificate-preview" aria-labelledby="cert-title">
+<button type="button" data-close aria-label="Close certificate preview" autofocus>×</button>
+<small id="cert-issuer"></small><h3 id="cert-title"></h3>
+<div class="cert-view"><img alt=""></div><p id="cert-description"></p>
+<div class="cert-actions"><button type="button" id="zoom-cert" aria-pressed="false">Zoom in ＋</button><a target="_blank" rel="noopener noreferrer">Verify credential ↗</a></div>
+</dialog>
+</section>
+<section id="projects"><div class="heading"><small>05 / Portfolio</small><h2>Featured <em>projects</em></h2></div>
+<div class="work">
+<article class="case" id="project-solar">
+<button class="shot solar" data-open="project0" aria-label="Preview SolarIQ mobile splash screen"><img src="assets/projects/solar.jpg" alt="SolarIQ mobile splash screen" loading="lazy"><span aria-hidden="true">⤢</span></button><div class="info"><small>Mobile dashboard</small><h3>SolarIQ</h3><p>I led frontend development for a mobile dashboard that connects solar output to electricity bills.</p><div class="tags"><span>React Native</span><span>React</span><span>MongoDB</span></div><div class="project-links"><button data-open="project0">Project details →</button></div></div>
+<dialog id="project0"><button aria-label="Close" data-close>×</button><small>Mobile dashboard</small><h3>SolarIQ</h3><img src="assets/projects/solar.jpg" alt="SolarIQ mobile splash screen" loading="lazy"><p>I led frontend development for a solar monitoring app. Its dashboards connect changing energy readings to billing information, with a chatbot for follow-up questions.</p><a href="#contact" data-close-contact>Ask about this project ↗</a></dialog></article>
+<article class="case"><button class="shot store" data-open="project5" aria-label="Preview Store dashboard with demo inventory and restock alerts"><img src="assets/projects/store.jpg" alt="Store dashboard with demo inventory and restock alerts" loading="lazy"><span aria-hidden="true">⤢</span></button><div class="info"><small>In development · Business software</small><h3>Butt Sanitary &amp; Electric Store</h3><p>I’m building a store dashboard for tracking stock, outstanding balances, sales and restock alerts.</p><div class="tags"><span>React</span><span>TypeScript</span><span>SQLite</span></div><div class="project-links"><button data-open="project5">Project details →</button></div></div>
+<dialog id="project5"><button aria-label="Close" data-close>×</button><small>In development</small><h3>Butt Sanitary &amp; Electric Store</h3><img src="assets/projects/store.jpg" alt="Store dashboard with demo inventory and restock alerts" loading="lazy"><p>The store admin can review low stock, compare daily and monthly figures, and export receipts. The frontend uses React Query and Zustand with a Node.js and SQLite backend. The screenshot shows sample records.</p><a href="#contact" data-close-contact>Ask about this project ↗</a></dialog></article>
+<article class="case">
+<button class="shot scanner" data-open="project1" aria-label="Preview AntiPhish URL scan interface"><img src="assets/projects/scanner.jpg" alt="AntiPhish URL scan interface" loading="lazy"><span aria-hidden="true">⤢</span></button><div class="info"><small>Machine learning</small><h3>Phishing Detection</h3><p>Our team connected a React interface to a Flask API so people can check suspicious links.</p><div class="tags"><span>React</span><span>Flask</span><span>Python</span></div><div class="project-links"><button data-open="project1">Project details →</button><a href="https://github.com/Maida-Kosser/Phishing_Detection_System">GitHub ↗</a></div></div>
+<dialog id="project1"><button aria-label="Close" data-close>×</button><small>Machine learning</small><h3>Phishing Detection</h3><img src="assets/projects/scanner.jpg" alt="AntiPhish URL scan interface" loading="lazy"><p>Our team connected a React interface to a Flask API. The API passes a URL to a machine learning classifier and returns a prediction to the browser.</p><a href="https://github.com/Maida-Kosser/Phishing_Detection_System">View repository ↗</a></dialog></article>
+<article class="case">
+<button class="shot pos" data-open="project2" aria-label="Preview Point of Sale product catalogue and cart"><img src="assets/projects/pos.jpg" alt="Point of Sale product catalogue and cart" loading="lazy"><span aria-hidden="true">⤢</span></button><div class="info"><small>Web application</small><h3>Point of Sale</h3><p>I designed wireframes and built a retail checkout flow with inventory tracking and receipts.</p><div class="tags"><span>JavaScript</span><span>PHP</span><span>MySQL</span></div><div class="project-links"><button data-open="project2">Project details →</button><a href="https://github.com/Maida-Kosser/Point-of-Sale-System">GitHub ↗</a></div></div>
+<dialog id="project2"><button aria-label="Close" data-close>×</button><small>Web application</small><h3>Point of Sale</h3><img src="assets/projects/pos.jpg" alt="Point of Sale product catalogue and cart" loading="lazy"><p>This retail system brings product management, inventory, checkout and receipts together. A cashier can select items and complete a sale without switching tools.</p><a href="https://github.com/Maida-Kosser/Point-of-Sale-System">View repository ↗</a></dialog></article>
+<article class="case">
+<button class="shot inventory" data-open="project4" aria-label="Preview 555 Management System sign-in screen"><img src="assets/projects/inventory.jpg" alt="555 Management System sign-in screen" loading="lazy"><span aria-hidden="true">⤢</span></button><div class="info"><small>Business software</small><h3>555 Management System</h3><p>Track stock for everyday business operations.</p><div class="tags"><span>Inventory</span><span>Stock management</span></div><div class="project-links"><button data-open="project4">Project details →</button></div></div>
+<dialog id="project4"><button aria-label="Close" data-close>×</button><small>Business software</small><h3>555 Management System</h3><img src="assets/projects/inventory.jpg" alt="555 Management System sign-in screen" loading="lazy"><p>An inventory application focused on keeping product availability visible while staff manage daily stock changes.</p><a href="#contact" data-close-contact>Ask about this project ↗</a></dialog></article>
+<article class="case">
+<div class="lab-flow"><small>LabLink · Patient workflow</small><ol><li>Choose a lab test</li><li>Track the booking</li><li>View the report</li></ol></div><div class="info"><small>Mobile application</small><h3>LabLink</h3><p>Patients can book a test, follow its status and receive lab reports digitally.</p><div class="tags"><span>React Native</span><span>Firebase</span></div><div class="project-links"><button data-open="project3">Project details →</button><a href="https://github.com/Maida-Kosser/LabLink">GitHub ↗</a></div></div>
 <dialog id="project3"><button aria-label="Close" data-close>×</button><small>Mobile application</small><h3>LabLink</h3><p>LabLink connects a mobile booking interface to Firebase so patients can arrange diagnostic tests from their phones.</p><a href="https://github.com/Maida-Kosser/LabLink">View repository ↗</a></dialog></article>
-<article><div class="preview p4" aria-hidden="true"><div><small>● ● ●　　555 Inventory</small><span>Inventory</span><strong>Stock overview</strong><span>Items by category</span><u>▆▅▃▇▁▃▅▇▃</u></div></div>
-<div class="info"><small>Business software</small><h3>555 Inventory</h3><p>Track stock for everyday business operations.</p><div class="tags"><span>Inventory</span><span>Stock management</span></div><button data-open="project4">View project ↗</button></div>
-<dialog id="project4"><button aria-label="Close" data-close>×</button><small>Business software</small><h3>555 Inventory</h3><p>An inventory application focused on keeping product availability visible while staff manage daily stock changes.</p><a href="https://github.com/moazam-attiq/555-Management-System">View repository ↗</a></dialog></article>
-<article><div class="preview p5" aria-hidden="true"><div><small>● ● ●　　Portfolio</small><span>Portfolio</span><strong>Hi, I’m Maida</strong><span>MERN Stack Developer</span><u>View projects →</u></div></div>
-<div class="info"><small>Web development</small><h3>Portfolio</h3><p>A responsive home for my work and experience.</p><div class="tags"><span>JavaScript</span><span>CSS</span><span>Vercel</span></div><button data-open="project5">View project ↗</button></div>
-<dialog id="project5"><button aria-label="Close" data-close>×</button><small>Web development</small><h3>Portfolio</h3><p>I built this portfolio with a theme switcher, interactive skill filters, a date-by-date GitHub activity grid and a contact form.</p><a href="https://github.com/Maida-Kosser/MaidaKosser-Portfolio">View repository ↗</a></dialog></article>
-</div></section><section id="services"><div class="heading"><small>✧ &nbsp; Services</small><h2>What I Can Build <em>for You</em></h2><p>From the first wireframe to a working app and the APIs behind it.</p></div>
-<div class="ticker"><div><span>✧　Web applications　 · 　Mobile apps　 · 　REST APIs　 · 　Dashboards　 · 　Software testing　 · 　Technical documentation　　 </span><span>✧　Web applications　 · 　Mobile apps　 · 　REST APIs　 · 　Dashboards　 · 　Software testing　 · 　Technical documentation　　 </span></div></div><a class="btn outline" href="#contact">Start a project →</a></section><section id="activity"><div class="heading"><small>✧ &nbsp; GitHub activity</small><h2>My Code, <em>Day by Day</em></h2><p>Explore a year of contributions on GitHub.</p></div>
-<div class="terminal"><small>🔴 🟡 🟢</small><a href="https://github.com/Maida-Kosser">@Maida-Kosser ↗</a><h3 id="total">Contributions</h3><div id="calendar"></div><div id="reading"></div><button id="animate">▶ Play timeline</button></div></section>
-<section id="achievements"><div class="heading"><small>✧ &nbsp; Certificates</small><h2>My <em>Achievements</em></h2><p>Select a certificate to verify it with the provider.</p></div>
-<div class="tabs"><button id="carousel" aria-pressed="true">◫ Carousel</button><button id="wall" aria-pressed="false">⊞ Wall</button></div><div class="credentials"><a href="https://www.credly.com/badges/97d33dd8-e63c-422d-8266-06e8044122d5/linked_in_profile"><small>Google / Credly</small><div class="award">✧</div><h3>Google AI Fundamentals</h3>Verify certificate ↗</a>
-<a href="https://quiz.ideagist.com/ideagist-certificate?cert_hash=bc04b253634b7547"><small>HEC / Ideagist</small><div class="award">✧</div><h3>HEC Generative AI Training</h3>Verify certificate ↗</a>
-<a href="https://www.coursera.org/account/accomplishments/verify/BPJ7XKWL1JUZ"><small>Google / Coursera</small><div class="award">✧</div><h3>Google AI Essentials</h3>Verify certificate ↗</a>
-<a href="https://www.coursera.org/account/accomplishments/records/ZHNBX0ZNTC00"><small>Coursera</small><div class="award">✧</div><h3>WordPress Business Blog</h3>Verify certificate ↗</a>
-<a href="https://coursera.org/share/48295418d1b1d604a8ec1d7f294daab8"><small>Coursera</small><div class="award">✧</div><h3>Website Build using WordPress</h3>Verify certificate ↗</a>
-<a href="https://www.udemy.com/certificate/UC-cba4c3d0-a5c8-4b35-a702-689c00405111/"><small>Udemy</small><div class="award">✧</div><h3>Python For Beginners</h3>Verify certificate ↗</a>
-<a href="https://coursera.org/share/bea06b8444a2558fc9672c05ec4ef234"><small>Google / Coursera</small><div class="award">✧</div><h3>Foundations of User Experience Design</h3>Verify certificate ↗</a>
-<a href="https://www.udemy.com/certificate/UC-b7232883-f0a9-4ef9-ab7a-554dc93280f9/"><small>Udemy</small><div class="award">✧</div><h3>Digital Video Editor</h3>Verify certificate ↗</a>
-</div><div class="arrows"><button aria-label="Previous certificate">←</button><span></span><button aria-label="Next certificate">→</button></div></section>
-<section id="contact"><div class="heading"><small>✧ &nbsp; Get in touch</small><h2>Contact <em>Me</em></h2><p>Have a project in mind? Tell me what you’re working on.</p></div>
+</div>
+</section>
+<section id="activity"><div class="heading"><small>GitHub / A year in code</small><h2>Contribution <em>archive</em></h2></div>
+<div class="terminal"><a href="https://github.com/Maida-Kosser">@Maida-Kosser ↗</a><h3 id="total">Contributions</h3><div id="calendar"></div><div id="reading"></div><button id="animate">▶ Play timeline</button></div>
+</section>
+<section id="recommendations">
+<div class="heading"><small>LinkedIn recommendation</small><h2>Working <em>together</em></h2></div>
+<figure class="quote"><span aria-hidden="true">“</span>
+<blockquote>She consistently demonstrated strong analytical skills and a solid understanding of core concepts.</blockquote>
+<figcaption><b aria-hidden="true">MA</b><div>Moazam Attiq<small>Software Engineering classmate</small></div>
+<a href="https://www.linkedin.com/in/maida-kosser/details/recommendations/">Read on LinkedIn ↗</a></figcaption></figure>
+</section>
+<section id="services"><div class="heading"><small>06 / Services</small><h2>How I can <em>help</em></h2></div>
+<div class="offer"><p>React websites &amp; mobile apps</p><p>Dashboards &amp; API integrations</p><p>Software testing &amp; documentation</p></div>
+</section>
+<section id="contact"><div class="heading"><small>07 / Contact</small><h2>Let’s <em>talk.</em></h2></div>
 <div class="split contact"><div><article><button id="copy" aria-label="Copy email address">⧉</button><small>EMAIL</small><a href="mailto:maidakosser01@gmail.com">maidakosser01@gmail.com</a></article>
 <article><small>LINKEDIN</small><a href="https://www.linkedin.com/in/maida-kosser/">Maida Kosser ↗</a></article>
-<article><h3>Find me online</h3><a href="https://github.com/Maida-Kosser">GitHub ↗</a><a href="Maida-Kosser.pdf" download>Download résumé ↓</a></article></div>
+<article><h3>Find me online</h3><div class="icon-row"><a href="https://github.com/Maida-Kosser" aria-label="GitHub" title="GitHub" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.6 0C17 4.9 18 5.2 18 5.2c.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.4.7 1 .7 2v3.1c0 .3.2.7.8.6A11 11 0 0 0 12 1"/></svg></a><a href="https://www.linkedin.com/in/maida-kosser/" aria-label="LinkedIn" title="LinkedIn" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4" stroke-width="2.4"/></svg></a><a href="mailto:maidakosser01@gmail.com" aria-label="Email Maida" title="Email Maida" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a><a href="Maida-Kosser.pdf" aria-label="Download CV" title="Download CV" download ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v5h5M12 10v8m-3-3 3 3 3-3"/></svg></a></div></article></div>
 <form id="message" method="post" action="/api/contact">
 <h3>Send me a message</h3><p>I'll reply to the email address you enter below.</p>
 <div class="pair"><label>Your name<input name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder="Your name"></label>
@@ -128,18 +253,23 @@
 <label>Subject<input name="subject" required maxlength="120" placeholder="What’s this about?"></label>
 <label>Message<textarea name="message" rows="6" minlength="10" maxlength="3000" required placeholder="Tell me about your project or idea…"></textarea></label>
 <input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
-<p>FormSubmit processes these details to deliver your email. Please leave out sensitive information.</p>
-<button class="btn" type="submit">Send message ↗</button><p role="status" id="status"></p>
-</form></div></section>
-<section id="notes"><div class="heading"><small>✧ &nbsp; From my projects</small><h2>Development <em>Notes</em></h2><p>Short reads on the decisions behind a useful interface.</p></div>
-<div class="work"><article><div class="info"><small>SolarIQ · 1 min read</small><h3>Reading a solar dashboard</h3><p>How to separate current power from daily energy.</p><button data-open="note0">Read note →</button></div><dialog id="note0"><button data-close aria-label="Close">×</button><h3>Reading a solar dashboard</h3><p>Power is a snapshot in kilowatts. Energy in kilowatt-hours adds up over time. Keeping these labels next to the numbers makes it easier to compare the solar output right now with the total for the day. A last-updated time also helps distinguish an idle system from a stale connection.</p></dialog></article><article><div class="info"><small>Phishing Detection · 1 min read</small><h3>Explaining a URL prediction</h3><p>Why an unknown result needs its own state.</p><button data-open="note1">Read note →</button></div><dialog id="note1"><button data-close aria-label="Close">×</button><h3>Explaining a URL prediction</h3><p>A classifier can estimate whether a link looks suspicious. It cannot guarantee that a site is safe. A useful interface distinguishes a low-risk prediction from a failed API request. If the request fails, clear the previous result and offer a retry.</p></dialog></article><article><div class="info"><small>Point of Sale · 1 min read</small><h3>Designing a checkout flow</h3><p>What a cashier needs before confirming a sale.</p><button data-open="note2">Read note →</button></div><dialog id="note2"><button data-close aria-label="Close">×</button><h3>Designing a checkout flow</h3><p>Keep the item name, quantity, unit price and running total visible together. If an item is scanned twice, the cashier should be able to correct its quantity before payment. After checkout, a receipt should reflect the completed transaction even if prices later change.</p></dialog></article></div></section></main>
-<footer><div class="wrap"><div><a class="brand" href="#home"><b>&lt;/&gt;</b>Maida Kosser</a><p>Software engineer building web and mobile applications with React, React Native and Node.js.</p></div>
-<div><a href="#contact">Let’s work together ↗</a><p><a href="https://github.com/Maida-Kosser">GitHub</a>　<a href="https://www.linkedin.com/in/maida-kosser/">LinkedIn</a>　<a href="mailto:maidakosser01@gmail.com">Email</a></p></div>
-<div><span>© <span id="year"></span> Maida Kosser</span> <a href="Maida-Kosser.pdf" download>Résumé ↓</a><button data-open="privacy">Privacy</button><button id="replay">Replay intro</button></div></div></footer>
+<p id="notice">FormSubmit processes these details to deliver your email. Please leave out sensitive information.</p>
+<button class="btn" type="submit">Send message ↗</button><p role="status" id="status"></p><a id="draft" hidden>Open email draft ↗</a>
+</form></div>
+</section>
+</main>
+<footer><div class="wrap">
+<div class="foot-brand"><a href="#home" class="brand"><b>MK</b> Maida Kosser</a><p>MERN Stack &amp; React Native Developer</p></div>
+<div class="foot-links"><a href="#projects">Projects</a><a href="#about">About</a><a href="#recommendations">References</a><a href="#contact">Contact</a></div>
+<div class="icon-row"><a href="https://github.com/Maida-Kosser" aria-label="GitHub" title="GitHub" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.6 0C17 4.9 18 5.2 18 5.2c.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.4.7 1 .7 2v3.1c0 .3.2.7.8.6A11 11 0 0 0 12 1"/></svg></a><a href="https://www.linkedin.com/in/maida-kosser/" aria-label="LinkedIn" title="LinkedIn" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4" stroke-width="2.4"/></svg></a><a href="mailto:maidakosser01@gmail.com" aria-label="Email Maida" title="Email Maida" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a><a href="Maida-Kosser.pdf" aria-label="Download CV" title="Download CV" download ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v5h5M12 10v8m-3-3 3 3 3-3"/></svg></a></div>
+<div class="fine"><span>© <span id="year"></span> Maida Kosser</span><button data-open="privacy">Privacy</button><button id="replay">Replay intro</button><a href="#home">Back to top ↑</a></div>
+</div></footer>
 <dialog id="privacy"><button data-close aria-label="Close">×</button><h3>Privacy</h3><p>This site remembers your theme and intro preference in this browser. The contact form forwards your name, email, subject and message through <a href="https://formsubmit.co/">FormSubmit</a> to my Gmail inbox so I can reply. You can email me directly instead.</p></dialog>
 <a href="#home" id="top" aria-label="Back to top">↑</a>
 <script src="portfolio.js"></script>
 <script src="scripts/activity-data.js"></script>
 <script src="scripts/sections.js"></script>
+<script src="scripts/motion.js"></script>
+<script src="scripts/profile.js"></script>
 <script src="scripts/contact.js"></script>
 </body></html>
