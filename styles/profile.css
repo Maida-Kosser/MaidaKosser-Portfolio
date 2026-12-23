@@ -126,3 +126,12 @@ body:has(dialog[open]){overflow:hidden}
 .tool-belt span{margin:0;padding:8px 12px;font-size:14px}
 }
 .bio-photo img{box-shadow:0 10px 42px #cc398c29}.facts small{display:block}.facts div{text-align:center;color:var(--accent);font-weight:600}.facts small{color:var(--muted)}
+
+.heading>small{padding:7px 15px;background:var(--tint);border:1px solid var(--edge);border-radius:32px;letter-spacing:.02em;text-transform:none;font-size:14px;font-weight:500}
+.heading>small:before{content:'✦';height:auto;width:auto;background:transparent}
+.heading>small:after{content:none}
+.heading h2{font-size:clamp(34px,4.1vw,50px);font-weight:800}
+#activity .heading>small{border-color:#ff8bd353}
+#education .tabs button{font-weight:500}
+#professional article,#academic article{box-shadow:0 12px 28px #ab326609}
+#professional small,#academic small{display:inline-block;padding:4px 10px;background:var(--tint);border-radius:14px;font-size:11px}
