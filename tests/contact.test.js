@@ -13,13 +13,15 @@ test('reject invalid submissions before forwarding',async()=>{
  for(const change of [{website:'spam'},{email:'bad'},{subject:'hello\nheader'},{message:'short'},{name:null}])
   assert.equal((await call(change)).code,400);
 });
-test('provider failure, confirmed acceptance and throttling',async t=>{
- const mock=t.mock.method(global,'fetch',async()=>({ok:true,json:async()=>({success:'false'})}));
- assert.equal((await call()).code,502);
- mock.mock.mockImplementation(async()=>{throw Error()});
- assert.equal((await call()).code,503);
- mock.mock.mockImplementation(async()=>({ok:true,json:async()=>({success:'true'})}));
- assert.equal((await call()).data.ok,true);
- assert.equal((await call()).code,429);
- assert.equal(mock.mock.callCount(),3);
+test('validation returns only permitted fields and does not report delivery',async()=>{
+ const result=await call({_next:'untrusted',_subject:'untrusted',_cc:'untrusted'});
+ assert.equal(result.code,200);
+ assert.deepEqual(result.data,{validated:true,fields:{
+   name:body.name,email:body.email,
+   _subject:'Portfolio | Enquiry',message:body.message
+ }});
+});
+test('throttle the fourth validation within one minute',async()=>{
+ for(let i=0;i<3;i++)assert.equal((await call({},'POST','throttle')).code,200);
+ assert.equal((await call({},'POST','throttle')).code,429);
 });

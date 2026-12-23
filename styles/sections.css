@@ -261,3 +261,20 @@ footer{background:color-mix(in srgb,var(--paper) 86%,var(--tint))}
  .contact-link #copy{position:absolute;right:0;top:-8px}
  .contact-link>div a{padding-top:6px}
 }
+
+/* Keep section introductions readable on narrow screens. */
+.heading h2, .heading p, .quote blockquote { text-wrap: balance; }
+.heading p { line-height: 1.65; max-width: 60ch; }
+#about .heading p { min-height: 0; }
+.story p, .quote blockquote { text-wrap: pretty; }
+#recommendations .quote {
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: none;
+  border-left: 3px solid var(--accent);
+}
+#recommendations blockquote { line-height: 1.5; }
+@media (max-width: 540px) {
+  .heading p { font-size: 16px; }
+  #recommendations figcaption { flex-wrap: wrap; }
+}

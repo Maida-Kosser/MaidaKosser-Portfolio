@@ -48,18 +48,4 @@
     pause.setAttribute('aria-label', paused ? 'Play tool animation' : 'Pause tool animation');
     pause.textContent = paused ? '▶' : 'Ⅱ';
   };
-  if (!motion || !window.IntersectionObserver) return;
-  const specialty = $('#specialty');
-  const subjects = [specialty.textContent, 'React Native apps for daily tasks.', 'dashboards for solar monitoring.'];
-  let index = 0, tick;
-  const observer = new IntersectionObserver(([entry]) => {
-    clearInterval(tick);
-    if (!entry.isIntersecting) return;
-    tick = setInterval(() => {
-      index = (index + 1) % subjects.length;
-      specialty.textContent = subjects[index];
-      specialty.animate([{opacity:0},{opacity:1}], {duration:550});
-    }, 3900);
-  });
-  observer.observe(specialty);
 })();

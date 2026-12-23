@@ -1,5 +1,4 @@
 const recent = new Map();
-const destination = 'https://formsubmit.co/ajax/maidakosser01@gmail.com';
 
 module.exports = async function contact(req, res) {
   res.setHeader('Cache-Control','no-store');
@@ -24,16 +23,15 @@ module.exports = async function contact(req, res) {
   const entry=recent.get(ip)||{count:0,until:now+60000};
   recent.set(ip,entry);
   if(++entry.count>3)return reject(429,'Please wait a minute before trying again.');
-  const fallback='The mail service is unavailable.';
-  try {
-    const response=await fetch(destination,{
-      method:'POST',signal:AbortSignal.timeout(110000),
-      headers:{Accept:'application/json','Content-Type':'application/json',Referer:'https://maidakosser-portfolio.vercel.app/'},
-      body:JSON.stringify({name:body.name.trim(),email:body.email,_replyto:body.email,
-        _subject:'Portfolio | '+body.subject.trim(),message:body.message.trim(),_template:'table'})
-    });
-    const result=await response.json();
-    if(!response.ok || ![true,'true'].includes(result.success))return reject(502,fallback);
-    return res.status(200).json({ok:true});
-  } catch {return reject(503,'The mail service did not respond in time.')}
+  // Only the website's fixed recipient is used by the browser. Never accept
+  // provider control fields, redirects or templates from the form.
+  return res.status(200).json({
+    validated:true,
+    fields:{
+      name:body.name.trim(),
+      email:body.email.trim(),
+      _subject:'Portfolio | '+body.subject.trim(),
+      message:body.message.trim()
+    }
+  });
 };

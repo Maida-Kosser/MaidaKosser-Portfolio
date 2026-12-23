@@ -48,6 +48,8 @@
     }
     draft.hidden = true;
     send.disabled = true;
+    const inputs = [...form.querySelectorAll('input,textarea')];
+    inputs.forEach(field => field.readOnly = true);
     form.setAttribute('aria-busy','true');
     status.textContent = 'Sending…';
     const controller = new AbortController();
@@ -63,9 +65,23 @@
         return;
       }
       const result = await response.json();
-      if (!response.ok || result.ok !== true) {
+      if (!response.ok || !result.validated || !result.fields) {
         if ([400,429].includes(response.status)) status.textContent = result.error;
         else fallback('No receipt from the mail service. Your draft is ready below.');
+        return;
+      }
+      // Submit once from the visitor's browser. A validation response is not
+      // a receipt. Do not retry after timeouts, which can duplicate mail.
+      const receipt = await fetch('https://formsubmit.co/ajax/' + mailbox, {
+        method:'POST',
+        headers:{Accept:'application/json','Content-Type':'application/json'},
+        body:JSON.stringify(result.fields),
+        credentials:'omit',
+        signal:controller.signal
+      });
+      const confirmation = await receipt.json();
+      if (!receipt.ok || ![true,'true'].includes(confirmation.success)) {
+        fallback('The mail service did not accept this message. Use your email app instead.');
         return;
       }
       form.reset();
@@ -76,6 +92,7 @@
     } finally {
       clearTimeout(delay);
       clearTimeout(timeout);
+      inputs.forEach(field => field.readOnly = false);
       send.disabled = false;
       form.removeAttribute('aria-busy');
     }
