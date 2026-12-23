@@ -11,12 +11,16 @@
 </head>
 <body id="home">
 <div class="wash" aria-hidden="true"></div><canvas id="silk" aria-hidden="true"></canvas>
-<div id="intro" hidden aria-hidden="true"><div class="signature">MK<span>✦</span></div><div class="intro-name">Maida Kosser</div><div class="ink"></div></div>
+<div id="intro" hidden aria-hidden="true"><div class="signature">MK<span>✦</span></div><div class="intro-name">Maida Kosser</div><small>MERN Stack Developer</small><div class="ink"></div><div class="loadline">Loading <span id="percent">0%</span></div></div>
 <header><div class="wrap bar">
 <a class="brand" href="#home" aria-label="Maida Kosser home"><b>MK</b> Maida Kosser</a>
-<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#achievements">Certificates</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><details id="skills-nav"><summary>Skills</summary><div class="subnav">
+<a href="#skills">Technical skills<small>Tools and technologies</small></a>
+<a href="#education">Education<small>University and training</small></a>
+<a href="#achievements">Certificates<small>8 credentials</small></a>
+</div></details><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 <button id="theme" aria-label="Switch color theme">☾</button>
-<a class="resume" href="#contact">Let’s talk ↗</a>
+<a class="ref-link" href="#recommendations">References</a><a class="resume" href="#contact">Let’s talk ↗</a>
 <button id="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">☰</button>
 </div><div id="progress"></div></header>
 <main class="wrap">
@@ -25,15 +29,12 @@
 <span class="location"><span>✦</span> Software Engineer &nbsp; · &nbsp; Pakistan</span>
 <h1 id="title">Hi, I’m <em>Maida Kosser</em></h1>
 <h2>MERN Stack &amp; React Native Developer</h2>
-<p>I build web and mobile apps with React, Node.js and MongoDB. I led frontend development for <a href="#project-solar">SolarIQ</a>, bringing live solar readings and billing into one dashboard.</p>
+<div class="type-line">I build <span id="typed">web and mobile apps</span><span class="cursor" aria-hidden="true"></span></div>
+<p>I work with React, Node.js and MongoDB. I led frontend development for <a href="#project-solar">SolarIQ</a>, bringing live solar readings and billing into one dashboard.</p>
 <div class="actions">
-<a class="btn" href="#projects">View projects <span>↓</span></a>
-<a class="outline" href="Maida-Kosser.pdf" download>Download CV <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-</div>
-<div class="socials">
-<a href="https://github.com/Maida-Kosser"><img src="assets/icons/github.png" alt="">GitHub ↗</a>
-<a href="https://www.linkedin.com/in/maida-kosser/"><b>in</b>LinkedIn ↗</a>
-</div></div>
+<a class="btn" href="Maida-Kosser.pdf" download>Download CV <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<a class="outline" href="#projects">View projects ↓</a>
+<div class="icon-row"><a href="https://github.com/Maida-Kosser" aria-label="GitHub" title="GitHub" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.6 0C17 4.9 18 5.2 18 5.2c.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.4.7 1 .7 2v3.1c0 .3.2.7.8.6A11 11 0 0 0 12 1"/></svg></a><a href="https://www.linkedin.com/in/maida-kosser/" aria-label="LinkedIn" title="LinkedIn" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4" stroke-width="2.4"/></svg></a><a href="mailto:maidakosser01@gmail.com" aria-label="Email Maida" title="Email Maida" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a></div></div></div>
 <div class="portrait">
 <div class="photo"><img src="assets/portrait.png" alt="Maida Kosser" fetchpriority="high"></div>
 <div class="satellites" aria-hidden="true">
@@ -47,7 +48,7 @@
 </div>
 
 </section>
-<section id="about"><div class="heading"><small>01 / My background</small><h2>About <em>me</em></h2>
+<section id="about"><div class="heading"><small>My background</small><h2>About <em>me</em></h2>
 <p class="about-line">I build <span id="specialty">mobile apps and web dashboards.</span></p></div>
 <div class="story">
 <figure class="bio-photo">
@@ -98,7 +99,7 @@
 <div class="tool-heading"><h3>Tools I use</h3><button id="tools-toggle" aria-label="Pause tool animation" aria-pressed="false">Ⅱ</button></div>
 <div class="tool-belt"><div><div><span><img src="assets/icons/react.png" alt="" width="24" height="24">React</span><span><img src="assets/icons/typescript.png" alt="" width="24" height="24">TypeScript</span><span><img src="assets/icons/nodejs.png" alt="" width="24" height="24">Node.js</span><span><img src="assets/icons/reactnative.png" alt="" width="24" height="24">React Native</span><span><img src="assets/icons/mongodb.png" alt="" width="24" height="24">MongoDB</span><span><img src="assets/icons/graphql.png" alt="" width="24" height="24">GraphQL</span><span><img src="assets/icons/figma.png" alt="" width="24" height="24">Figma</span><span><img src="assets/icons/git.png" alt="" width="24" height="24">Git</span></div><div aria-hidden="true"><span><img src="assets/icons/react.png" alt="" width="24" height="24">React</span><span><img src="assets/icons/typescript.png" alt="" width="24" height="24">TypeScript</span><span><img src="assets/icons/nodejs.png" alt="" width="24" height="24">Node.js</span><span><img src="assets/icons/reactnative.png" alt="" width="24" height="24">React Native</span><span><img src="assets/icons/mongodb.png" alt="" width="24" height="24">MongoDB</span><span><img src="assets/icons/graphql.png" alt="" width="24" height="24">GraphQL</span><span><img src="assets/icons/figma.png" alt="" width="24" height="24">Figma</span><span><img src="assets/icons/git.png" alt="" width="24" height="24">Git</span></div></div></div>
 </section>
-<section id="skills"><div class="heading"><small>02 / Toolkit</small><h2>Technical <em>skills</em></h2></div>
+<section id="skills"><div class="heading"><small>My toolkit</small><h2>Skills &amp; <em>technologies</em></h2><p>Choose a category to explore the tools I use for web and mobile development.</p></div>
 <div class="filters"><button data-group="0" aria-pressed="true"><span>⊞</span><strong>20</strong>All skills<small>Everything I use</small></button>
 <button data-group="1" aria-pressed="false"><span>▣</span><strong>7</strong>Frontend<small>Web &amp; mobile</small></button>
 <button data-group="2" aria-pressed="false"><span>▤</span><strong>8</strong>Backend &amp; data<small>APIs &amp; storage</small></button>
@@ -125,13 +126,13 @@
 <article data-category="3"><small>Tools &amp; design</small><img loading="lazy" src="assets/icons/vercel.png" alt=""><h3>Vercel</h3>Previews and production deployments.</article>
 </div>
 </section>
-<section id="education"><div class="heading"><small>03 / GIFT University</small><h2>Education &amp; <em>training</em></h2></div>
+<section id="education"><div class="heading"><small>Academic journey</small><h2>Education &amp; <em>training</em></h2><p>My software engineering degree and professional courses.</p></div>
 <div class="tabs"><button aria-pressed="true" data-pane="professional">▣ Professional learning</button><button aria-pressed="false" data-pane="academic">◇ Academic background</button></div>
 <div class="jobs" id="professional"><article><small>COMPLETED · GOOGLE</small><h3>AI Essentials</h3>Using generative AI for everyday tasks, writing prompts and evaluating results.<a href="#achievements">View credentials →</a></article>
 <article><small>COMPLETED · GOOGLE</small><h3>Foundations of User Experience Design</h3>Understanding users, defining design problems and planning accessible experiences.<a href="#achievements">View credentials →</a></article></div>
 <div id="academic" hidden><article><small>GRADUATED · GIFT UNIVERSITY</small><h3>Software Engineering</h3>CGPA 3.7 / 4.00 · Software design, development, quality assurance and technical documentation.</article></div>
 </section>
-<section id="achievements"><div class="heading"><small>04 / Credentials</small><h2>Achievements &amp; <em>certificates</em></h2>
+<section id="achievements"><div class="heading"><small>Credentials</small><h2>Achievements &amp; <em>certificates</em></h2>
 <p>Open a preview to read the credential or verify it with the issuer.</p></div>
 <div class="cert-grid" id="cert-grid">
 <article class="cert" data-note="Top Performer in the Generative AI Application Developer training programme.">
@@ -208,7 +209,7 @@
 <div class="cert-actions"><button type="button" id="zoom-cert" aria-pressed="false">Zoom in ＋</button><a target="_blank" rel="noopener noreferrer">Verify credential ↗</a></div>
 </dialog>
 </section>
-<section id="projects"><div class="heading"><small>05 / Portfolio</small><h2>Featured <em>projects</em></h2></div>
+<section id="projects"><div class="heading"><small>Portfolio</small><h2>Featured <em>projects</em></h2><p>Explore six projects, the problems they solve and my role in each one.</p></div>
 <div class="work">
 <article class="case" id="project-solar">
 <button class="shot solar" data-open="project0" aria-label="Preview SolarIQ mobile splash screen"><img src="assets/projects/solar.jpg" alt="SolarIQ mobile splash screen" loading="lazy"><span aria-hidden="true">⤢</span></button><div class="info"><small>Mobile dashboard</small><h3>SolarIQ</h3><p>I led frontend development for a mobile dashboard that connects solar output to electricity bills.</p><div class="tags"><span>React Native</span><span>React</span><span>MongoDB</span></div><div class="project-links"><button data-open="project0">Project details →</button></div></div>
@@ -229,9 +230,26 @@
 <dialog id="project3"><button aria-label="Close" data-close>×</button><small>Mobile application</small><h3>LabLink</h3><p>LabLink connects a mobile booking interface to Firebase so patients can arrange diagnostic tests from their phones.</p><a href="https://github.com/Maida-Kosser/LabLink">View repository ↗</a></dialog></article>
 </div>
 </section>
-<section id="activity"><div class="heading"><small>GitHub / A year in code</small><h2>Contribution <em>archive</em></h2></div>
-<div class="terminal"><a href="https://github.com/Maida-Kosser">@Maida-Kosser ↗</a><h3 id="total">Contributions</h3><div id="calendar"></div><div id="reading"></div><button id="animate">▶ Play timeline</button></div>
+<section id="services">
+<div class="heading"><small>Services</small><h2>What I can <em>build for you</em></h2>
+<p>I work on interfaces, APIs and the tests that connect them.</p></div>
+<div class="service-belt"><div><div><span><b aria-hidden="true">✦</b>Web applications</span><span><b aria-hidden="true">✦</b>React Native apps</span><span><b aria-hidden="true">✦</b>REST APIs</span><span><b aria-hidden="true">✦</b>Inventory management</span><span><b aria-hidden="true">✦</b>Solar dashboards</span><span><b aria-hidden="true">✦</b>Software testing</span><span><b aria-hidden="true">✦</b>Documentation</span></div><div aria-hidden="true"><span><b aria-hidden="true">✦</b>Web applications</span><span><b aria-hidden="true">✦</b>React Native apps</span><span><b aria-hidden="true">✦</b>REST APIs</span><span><b aria-hidden="true">✦</b>Inventory management</span><span><b aria-hidden="true">✦</b>Solar dashboards</span><span><b aria-hidden="true">✦</b>Software testing</span><span><b aria-hidden="true">✦</b>Documentation</span></div></div></div>
+<div class="about-actions"><a class="outline" href="#contact">Start a project →</a>
+<button type="button" id="service-toggle" aria-label="Pause services" aria-pressed="false">Ⅱ</button></div>
 </section>
+<section id="activity">
+<div class="heading"><small>GitHub activity</small><h2>A year <em>in code</em></h2>
+<p>Play through my contribution history or select a day to see its activity.</p></div>
+<div class="terminal">
+<div class="window-bar"><span aria-hidden="true">● <b>●</b> <i>●</i></span><a href="https://github.com/Maida-Kosser">@Maida-Kosser ↗</a></div>
+<div class="chart-inner">
+<h3 id="total">Contributions</h3>
+<div class="chart-keys"><button id="animate" type="button">▶ Play timeline</button>
+<button id="speed" type="button" aria-label="Change timeline speed">1×</button>
+<button id="restart" type="button">↺ Reset</button></div>
+<div id="calendar" role="group" aria-label="Contributions recorded by day"></div>
+<div class="legend"><span id="reading"></span><span>Less <i></i><i></i><i></i><i></i><i></i> More</span></div>
+</div></div></section>
 <section id="recommendations">
 <div class="heading"><small>LinkedIn recommendation</small><h2>Working <em>together</em></h2></div>
 <figure class="quote"><span aria-hidden="true">“</span>
@@ -239,12 +257,9 @@
 <figcaption><b aria-hidden="true">MA</b><div>Moazam Attiq<small>Software Engineering classmate</small></div>
 <a href="https://www.linkedin.com/in/maida-kosser/details/recommendations/">Read on LinkedIn ↗</a></figcaption></figure>
 </section>
-<section id="services"><div class="heading"><small>06 / Services</small><h2>How I can <em>help</em></h2></div>
-<div class="offer"><p>React websites &amp; mobile apps</p><p>Dashboards &amp; API integrations</p><p>Software testing &amp; documentation</p></div>
-</section>
-<section id="contact"><div class="heading"><small>07 / Contact</small><h2>Let’s <em>talk.</em></h2></div>
-<div class="split contact"><div><article><button id="copy" aria-label="Copy email address">⧉</button><small>EMAIL</small><a href="mailto:maidakosser01@gmail.com">maidakosser01@gmail.com</a></article>
-<article><small>LINKEDIN</small><a href="https://www.linkedin.com/in/maida-kosser/">Maida Kosser ↗</a></article>
+<section id="contact"><div class="heading"><small>Get in touch</small><h2>Contact <em>me</em></h2><p>Have a role or project in mind? Send the details and I’ll reply by email.</p></div>
+<div class="split contact"><div><article class="contact-link"><span aria-hidden="true">✉</span><div><button id="copy" aria-label="Copy email address">⧉</button><small>EMAIL</small><a href="mailto:maidakosser01@gmail.com">maidakosser01@gmail.com</a></div></article>
+<article class="contact-link"><span aria-hidden="true">in</span><div><small>LINKEDIN</small><a href="https://www.linkedin.com/in/maida-kosser/">Maida Kosser ↗</a></div></article>
 <article><h3>Find me online</h3><div class="icon-row"><a href="https://github.com/Maida-Kosser" aria-label="GitHub" title="GitHub" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.6 0C17 4.9 18 5.2 18 5.2c.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.4.7 1 .7 2v3.1c0 .3.2.7.8.6A11 11 0 0 0 12 1"/></svg></a><a href="https://www.linkedin.com/in/maida-kosser/" aria-label="LinkedIn" title="LinkedIn" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4" stroke-width="2.4"/></svg></a><a href="mailto:maidakosser01@gmail.com" aria-label="Email Maida" title="Email Maida" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a><a href="Maida-Kosser.pdf" aria-label="Download CV" title="Download CV" download ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v5h5M12 10v8m-3-3 3 3 3-3"/></svg></a></div></article></div>
 <form id="message" method="post" action="/api/contact">
 <h3>Send me a message</h3><p>I'll reply to the email address you enter below.</p>
@@ -260,7 +275,7 @@
 </main>
 <footer><div class="wrap">
 <div class="foot-brand"><a href="#home" class="brand"><b>MK</b> Maida Kosser</a><p>MERN Stack &amp; React Native Developer</p></div>
-<div class="foot-links"><a href="#projects">Projects</a><a href="#about">About</a><a href="#recommendations">References</a><a href="#contact">Contact</a></div>
+<div class="foot-links"><a href="#projects">Projects</a><a href="#about">About</a><a href="#services">Services</a><a href="#recommendations">References</a><a href="#contact">Contact</a></div>
 <div class="icon-row"><a href="https://github.com/Maida-Kosser" aria-label="GitHub" title="GitHub" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.6 0C17 4.9 18 5.2 18 5.2c.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.4.7 1 .7 2v3.1c0 .3.2.7.8.6A11 11 0 0 0 12 1"/></svg></a><a href="https://www.linkedin.com/in/maida-kosser/" aria-label="LinkedIn" title="LinkedIn" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4" stroke-width="2.4"/></svg></a><a href="mailto:maidakosser01@gmail.com" aria-label="Email Maida" title="Email Maida" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a><a href="Maida-Kosser.pdf" aria-label="Download CV" title="Download CV" download ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v5h5M12 10v8m-3-3 3 3 3-3"/></svg></a></div>
 <div class="fine"><span>© <span id="year"></span> Maida Kosser</span><button data-open="privacy">Privacy</button><button id="replay">Replay intro</button><a href="#home">Back to top ↑</a></div>
 </div></footer>
@@ -268,6 +283,7 @@
 <a href="#home" id="top" aria-label="Back to top">↑</a>
 <script src="portfolio.js"></script>
 <script src="scripts/activity-data.js"></script>
+<script src="scripts/activity.js"></script>
 <script src="scripts/sections.js"></script>
 <script src="scripts/motion.js"></script>
 <script src="scripts/profile.js"></script>

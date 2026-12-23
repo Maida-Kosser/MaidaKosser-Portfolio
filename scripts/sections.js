@@ -43,34 +43,11 @@
   });
 
   all('[data-close-contact]').forEach(link=>link.onclick=()=>link.closest('dialog').close());
-  const days=Object.entries(snapshot);
-  const format=day=>new Date(day+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',dateStyle:'medium'});
-  const range=format(days[0][0])+' – '+format(days.at(-1)[0]);
-  $('#total').textContent=days.reduce((n,[,count])=>n+count,0)+' contributions';
-  $('#reading').textContent=range;
-  const cells=days.map(([day,n])=>{
-    const cell=document.createElement('span');
-    cell.title=format(day)+' · '+n+' contributions';
-    cell.dataset.level=n===0?0:n<4?1:n<10?2:n<20?3:4;
-    cell.onpointerenter=()=>$('#reading').textContent=cell.title;
-    $('#calendar').append(cell);
-    return cell;
-  });
-  let timer, cursor=0;
-  function stop(){
-    clearInterval(timer);
-    timer=null;
-    $('#animate').textContent='▶ Play timeline';
-  }
-  $('#animate').onclick=()=>{
-    if(timer) return stop();
-    timer=setInterval(()=>{
-      $('.current')?.classList.remove('current');
-      const cell=cells[cursor++];
-      cell.classList.add('current');
-      $('#reading').textContent=cell.title;
-      if(cursor===cells.length){cursor=0;stop()}
-    },motion?100:650);
+  const pause=$('#service-toggle');
+  pause.onclick=()=>{
+    const paused=$('.service-belt').classList.toggle('paused');
+    pause.setAttribute('aria-pressed',paused);
+    pause.setAttribute('aria-label',paused?'Play services':'Pause services');
+    pause.textContent=paused?'▶':'Ⅱ';
   };
-  $('#calendar').onpointerleave=()=>{if(!timer)$('#reading').textContent=range};
 })();
