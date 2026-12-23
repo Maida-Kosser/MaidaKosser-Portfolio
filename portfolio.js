@@ -69,7 +69,7 @@ if (motion) {
   }
   setTimeout(type,intro.hidden?100:2950);
 }
-const links = [...nav.querySelectorAll('a')];
+const links = [...nav.querySelectorAll('a')].sort((a,b)=> $(a.hash).offsetTop - $(b.hash).offsetTop);
 function highlight() {
   const current = links.filter(a => $(a.hash).getBoundingClientRect().top <= 130).pop();
   for (const a of links) a.classList.toggle('active',a === (innerHeight+scrollY>=document.body.offsetHeight-2?links.at(-1):current));

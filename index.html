@@ -6,6 +6,7 @@
 <title>Maida Kosser | MERN Stack Developer</title>
 <meta name="description" content="Explore Maida Kosser’s web and mobile projects, from solar monitoring dashboards to point-of-sale software.">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="styles/sections.css">
 </head>
 <body id="home">
 <div id="intro" hidden role="status" aria-label="Loading portfolio">
@@ -13,11 +14,11 @@
 <div class="splash"><b>&lt;/&gt;</b><div id="letters"></div>MERN Stack Developer
 <div class="track"><div></div></div><div class="count">Loading <span>0%</span></div></div>
 </div>
-<header><div class="wrap bar">
+<header><div id="progress"></div><div class="wrap bar">
 <a class="brand" href="#home"><b>&lt;/&gt;</b> Maida Kosser</a>
 <nav id="nav"><a href="#home">Home</a><a href="#about">About</a><details><summary>Skills ﹀</summary><div><a href="#skills">Tech Skills</a><a href="#education">Education</a><a href="#achievements">Achievements</a></div></details><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 <button id="theme" aria-label="Switch color theme">☾</button>
-<button id="replay">↻ Intro</button><a class="btn" href="mailto:maidakosser01@gmail.com">✧ &nbsp; Let’s Talk →</a>
+<a class="notes-link" href="#notes">▤ Notes</a><a class="btn" href="#contact">✧ &nbsp; Let’s Talk →</a>
 <button id="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">☰</button>
 </div></header>
 <main class="wrap">
@@ -41,32 +42,104 @@
 <i><span>Node</span></i><i><span>HTML</span></i><i><span>≈</span></i><i><span>Git</span></i></div>
 </div><a class="scroll" href="#about">Scroll<br>﹀</a>
 </section>
-<section id="about"><small>About me</small><h2>About <em>Me</em></h2>
-<p id="education">I graduated in Software Engineering from GIFT University with a 3.7/4.0 CGPA. My work spans interface design, API development, software testing and technical documentation.</p>
-<div class="grid">
+<section id="about"><div class="heading"><small>✧ &nbsp; Get to know me</small><h2>About <em>Me</em></h2><p>Software engineer, frontend developer and curious learner.</p></div>
+<div class="split story"><div>
+<p>Hello! I’m <strong>Maida Kosser</strong>, a software engineer working across web and mobile. I like building interfaces that make a complicated task feel straightforward.</p>
+<p>For <strong>SolarIQ</strong>, I led frontend development on a dashboard that brings solar output and billing into one place. With LabLink, I worked on a different problem — helping people book a lab test from their phone.</p>
+<p>My work also includes API development, software testing and technical documentation. I care about what happens after the first click, especially when data is missing or a request fails.</p>
+<blockquote>My favourite part of a project is turning a long list of requirements into a screen that makes sense.</blockquote>
+</div><figure><img src="assets/about.webp" alt="Maida Kosser" loading="lazy"><span>⌘ &nbsp; MERN Stack Developer</span><span>⚛ &nbsp; React Native</span><span>✦ &nbsp; Software Engineering</span></figure></div>
+<div class="facts"><div>3.7 / 4 <small>University CGPA</small></div><div>3 <small>Internships</small></div><div>8 <small>Certificates</small></div></div>
+<h3 class="sub">Work <em>Experience</em></h3><div class="jobs">
 <article><small>Oct 2025 – Jan 2026</small><h3>U Devs</h3>MERN Stack Developer Intern</article>
 <article><small>Sep – Oct 2025</small><h3>CodeAlpha</h3>Frontend Developer Intern</article>
 <article><small>Sep – Oct 2025</small><h3>Elevvo Pathways</h3>Frontend Web Development Intern</article>
 </div></section>
-<section id="skills"><small>Skills</small><h2>Tech <em>Skills</em></h2>
-<div class="grid"><article><h3>Web &amp; mobile</h3>React · React Native · TypeScript · Expo · Tailwind CSS</article><article><h3>APIs &amp; data</h3>Node.js · Express · NestJS · GraphQL · MongoDB · MySQL</article><article><h3>Design &amp; testing</h3>Figma · Postman · GitHub Actions · Software quality assurance</article></div></section>
-<section id="achievements"><small>Courses &amp; certificates</small><h2>My <em>Achievements</em></h2><div class="grid"><a href="https://www.credly.com/badges/97d33dd8-e63c-422d-8266-06e8044122d5/linked_in_profile"><small>Google / Credly</small><h3>Google AI Fundamentals ↗</h3></a>
-<a href="https://quiz.ideagist.com/ideagist-certificate?cert_hash=bc04b253634b7547"><small>HEC / Ideagist</small><h3>HEC Generative AI Training ↗</h3></a>
-<a href="https://www.coursera.org/account/accomplishments/verify/BPJ7XKWL1JUZ"><small>Google / Coursera</small><h3>Google AI Essentials ↗</h3></a>
-<a href="https://www.coursera.org/account/accomplishments/records/ZHNBX0ZNTC00"><small>Coursera</small><h3>WordPress Business Blog ↗</h3></a>
-<a href="https://coursera.org/share/48295418d1b1d604a8ec1d7f294daab8"><small>Coursera</small><h3>Website Build using WordPress ↗</h3></a>
-<a href="https://www.udemy.com/certificate/UC-cba4c3d0-a5c8-4b35-a702-689c00405111/"><small>Udemy</small><h3>Python For Beginners ↗</h3></a>
-<a href="https://coursera.org/share/bea06b8444a2558fc9672c05ec4ef234"><small>Google / Coursera</small><h3>Foundations of User Experience Design ↗</h3></a>
-<a href="https://www.udemy.com/certificate/UC-b7232883-f0a9-4ef9-ab7a-554dc93280f9/"><small>Udemy</small><h3>Digital Video Editor ↗</h3></a>
-</div></section>
-<section id="projects"><small>Portfolio</small><h2>Selected <em>Projects</em></h2>
-<div class="grid">
-<a href="https://github.com/Solar-IQ/solariq-mobile"><small>React Native · MongoDB</small><h3>SolarIQ ↗</h3>I led frontend development for dashboards that show live solar output and billing data.</a>
-<a href="https://github.com/Maida-Kosser/Phishing_Detection_System"><small>React · Flask</small><h3>Phishing Detection ↗</h3>Our team built a web interface where users can check a URL for signs of phishing.</a>
-<a href="https://github.com/Maida-Kosser/Point-of-Sale-System"><small>PHP · MySQL</small><h3>Point of Sale ↗</h3>Retail staff can manage stock, check out customers and issue receipts in one place.</a>
-</div></section>
-<section id="contact"><small>Contact</small><h2>Let’s build something together.</h2><a class="btn" href="mailto:maidakosser01@gmail.com">maidakosser01@gmail.com ↗</a></section>
-</main>
-<footer>© Maida Kosser · <a href="#home">Back to top ↑</a></footer>
+<section id="skills"><div class="heading"><small>✧ &nbsp; My skills</small><h2>Skills &amp; <em>Technologies</em></h2><p>The tools I use to design, develop and test web and mobile applications.</p></div>
+<div class="filters"><button data-group="0" aria-pressed="true"><span>⊞</span><strong>20</strong>All skills<small>Everything I use</small></button>
+<button data-group="1" aria-pressed="false"><span>▣</span><strong>7</strong>Frontend<small>Web &amp; mobile</small></button>
+<button data-group="2" aria-pressed="false"><span>▤</span><strong>8</strong>Backend &amp; data<small>APIs &amp; storage</small></button>
+<button data-group="3" aria-pressed="false"><span>✧</span><strong>5</strong>Tools &amp; design<small>Workflow &amp; testing</small></button>
+</div><div class="tiles"><article data-category="1"><small>Frontend</small><img loading="lazy" src="assets/icons/html5.png" alt=""><h3>HTML</h3>Semantic page structure and forms.</article>
+<article data-category="1"><small>Frontend</small><img loading="lazy" src="assets/icons/css3.png" alt=""><h3>CSS</h3>Responsive layouts and motion.</article>
+<article data-category="1"><small>Frontend</small><img loading="lazy" src="assets/icons/javascript.png" alt=""><h3>JavaScript</h3>Interactive browser experiences.</article>
+<article data-category="1"><small>Frontend</small><img loading="lazy" src="assets/icons/typescript.png" alt=""><h3>TypeScript</h3>Typed components and API responses.</article>
+<article data-category="1"><small>Frontend</small><img loading="lazy" src="assets/icons/react.png" alt=""><h3>React</h3>Reusable interfaces and state.</article>
+<article data-category="1"><small>Frontend</small><img loading="lazy" src="assets/icons/reactnative.png" alt=""><h3>React Native</h3>Mobile screens and navigation.</article>
+<article data-category="1"><small>Frontend</small><img loading="lazy" src="assets/icons/tailwindcss.png" alt=""><h3>Tailwind CSS</h3>Consistent spacing and visual styles.</article>
+<article data-category="2"><small>Backend &amp; data</small><img loading="lazy" src="assets/icons/nodejs.png" alt=""><h3>Node.js</h3>Server-side JavaScript.</article>
+<article data-category="2"><small>Backend &amp; data</small><img loading="lazy" src="assets/icons/express.png" alt=""><h3>Express</h3>HTTP routes and middleware.</article>
+<article data-category="2"><small>Backend &amp; data</small><img loading="lazy" src="assets/icons/nestjs.png" alt=""><h3>NestJS</h3>Modular backend services.</article>
+<article data-category="2"><small>Backend &amp; data</small><img loading="lazy" src="assets/icons/graphql.png" alt=""><h3>GraphQL</h3>Queries and typed data models.</article>
+<article data-category="2"><small>Backend &amp; data</small><img loading="lazy" src="assets/icons/mongodb.png" alt=""><h3>MongoDB</h3>Document storage and queries.</article>
+<article data-category="2"><small>Backend &amp; data</small><img loading="lazy" src="assets/icons/mysql.png" alt=""><h3>MySQL</h3>Relational data and reporting.</article>
+<article data-category="2"><small>Backend &amp; data</small><img loading="lazy" src="assets/icons/firebase.png" alt=""><h3>Firebase</h3>Authentication and app data.</article>
+<article data-category="2"><small>Backend &amp; data</small><img loading="lazy" src="assets/icons/python.png" alt=""><h3>Python</h3>Data analysis and classification.</article>
+<article data-category="3"><small>Tools &amp; design</small><img loading="lazy" src="assets/icons/figma.png" alt=""><h3>Figma</h3>Wireframes and interface design.</article>
+<article data-category="3"><small>Tools &amp; design</small><img loading="lazy" src="assets/icons/git.png" alt=""><h3>Git</h3>Branches and version control.</article>
+<article data-category="3"><small>Tools &amp; design</small><img loading="lazy" src="assets/icons/postman.png" alt=""><h3>Postman</h3>API testing and debugging.</article>
+<article data-category="3"><small>Tools &amp; design</small><img loading="lazy" src="assets/icons/githubactions.png" alt=""><h3>GitHub Actions</h3>Automated checks and workflows.</article>
+<article data-category="3"><small>Tools &amp; design</small><img loading="lazy" src="assets/icons/vercel.png" alt=""><h3>Vercel</h3>Previews and production deployments.</article>
+</div></section><section id="education"><div class="heading"><small>✧ &nbsp; Academic journey</small><h2>Education &amp; <em>Learning</em></h2><p>My academic background and professional training.</p></div>
+<div class="tabs"><button aria-pressed="true" data-pane="professional">▣ Professional learning</button><button aria-pressed="false" data-pane="academic">◇ Academic background</button></div>
+<div class="jobs" id="professional"><article><small>COMPLETED · GOOGLE</small><h3>AI Essentials</h3>Using generative AI for everyday tasks, writing prompts and evaluating results.<a href="#achievements">View credentials →</a></article>
+<article><small>COMPLETED · GOOGLE</small><h3>Foundations of User Experience Design</h3>Understanding users, defining design problems and planning accessible experiences.<a href="#achievements">View credentials →</a></article></div>
+<div id="academic" hidden><article><small>GRADUATED · GIFT UNIVERSITY</small><h3>Software Engineering</h3>CGPA 3.7 / 4.00 · Software design, development, quality assurance and technical documentation.</article></div></section>
+<section id="projects"><div class="heading"><small>✧ &nbsp; Featured work</small><h2>My <em>Projects</em></h2><p>Explore each project to see the problem, tools and implementation.</p></div>
+<div class="work"><article><div class="preview p0" aria-hidden="true"><div><small>● ● ●　　SolarIQ</small><span>Energy today</span><strong>18.6 kWh</strong><span>Production · 7 days</span><u>▂▃▅▃▆▇▆▅▇▃▅</u></div></div>
+<div class="info"><small>Mobile dashboard</small><h3>SolarIQ</h3><p>Solar production and billing in one view.</p><div class="tags"><span>React Native</span><span>React</span><span>MongoDB</span></div><button data-open="project0">View project ↗</button></div>
+<dialog id="project0"><button aria-label="Close" data-close>×</button><small>Mobile dashboard</small><h3>SolarIQ</h3><p>I led frontend development for a solar monitoring app. Its dashboards connect changing energy readings to billing information, with a chatbot for follow-up questions.</p><a href="https://github.com/Solar-IQ/solariq-mobile">View repository ↗</a></dialog></article>
+<article><div class="preview p1" aria-hidden="true"><div><small>● ● ●　　Phishing Detection</small><span>URL scanner</span><strong>⌕  example.org</strong><span>Classification</span><u>✓  Analysis complete</u></div></div>
+<div class="info"><small>Machine learning</small><h3>Phishing Detection</h3><p>A URL classifier that checks links for phishing.</p><div class="tags"><span>React</span><span>Flask</span><span>Python</span></div><button data-open="project1">View project ↗</button></div>
+<dialog id="project1"><button aria-label="Close" data-close>×</button><small>Machine learning</small><h3>Phishing Detection</h3><p>Our team connected a React interface to a Flask API. The API passes a URL to a machine learning classifier and returns a prediction to the browser.</p><a href="https://github.com/Maida-Kosser/Phishing_Detection_System">View repository ↗</a></dialog></article>
+<article><div class="preview p2" aria-hidden="true"><div><small>● ● ●　　Point of Sale</small><span>New order</span><strong>3 items</strong><span>Order summary</span><u>■  ■  ■       Checkout →</u></div></div>
+<div class="info"><small>Web application</small><h3>Point of Sale</h3><p>Stock, checkout and receipts for retail teams.</p><div class="tags"><span>JavaScript</span><span>PHP</span><span>MySQL</span></div><button data-open="project2">View project ↗</button></div>
+<dialog id="project2"><button aria-label="Close" data-close>×</button><small>Web application</small><h3>Point of Sale</h3><p>This retail system brings product management, inventory, checkout and receipts together. A cashier can select items and complete a sale without switching tools.</p><a href="https://github.com/Maida-Kosser/Point-of-Sale-System">View repository ↗</a></dialog></article>
+<article><div class="preview p3" aria-hidden="true"><div><small>● ● ●　　LabLink</small><span>Appointments</span><strong>Lab test</strong><span>Choose a time</span><u>09:00   11:00   14:00</u></div></div>
+<div class="info"><small>Mobile application</small><h3>LabLink</h3><p>Book diagnostic lab tests from a phone.</p><div class="tags"><span>React Native</span><span>Firebase</span></div><button data-open="project3">View project ↗</button></div>
+<dialog id="project3"><button aria-label="Close" data-close>×</button><small>Mobile application</small><h3>LabLink</h3><p>LabLink connects a mobile booking interface to Firebase so patients can arrange diagnostic tests from their phones.</p><a href="https://github.com/Maida-Kosser/LabLink">View repository ↗</a></dialog></article>
+<article><div class="preview p4" aria-hidden="true"><div><small>● ● ●　　555 Inventory</small><span>Inventory</span><strong>Stock overview</strong><span>Items by category</span><u>▆▅▃▇▁▃▅▇▃</u></div></div>
+<div class="info"><small>Business software</small><h3>555 Inventory</h3><p>Track stock for everyday business operations.</p><div class="tags"><span>Inventory</span><span>Stock management</span></div><button data-open="project4">View project ↗</button></div>
+<dialog id="project4"><button aria-label="Close" data-close>×</button><small>Business software</small><h3>555 Inventory</h3><p>An inventory application focused on keeping product availability visible while staff manage daily stock changes.</p><a href="https://github.com/moazam-attiq/555-Management-System">View repository ↗</a></dialog></article>
+<article><div class="preview p5" aria-hidden="true"><div><small>● ● ●　　Portfolio</small><span>Portfolio</span><strong>Hi, I’m Maida</strong><span>MERN Stack Developer</span><u>View projects →</u></div></div>
+<div class="info"><small>Web development</small><h3>Portfolio</h3><p>A responsive home for my work and experience.</p><div class="tags"><span>JavaScript</span><span>CSS</span><span>Vercel</span></div><button data-open="project5">View project ↗</button></div>
+<dialog id="project5"><button aria-label="Close" data-close>×</button><small>Web development</small><h3>Portfolio</h3><p>I built this portfolio with a theme switcher, interactive skill filters, a date-by-date GitHub activity grid and a contact form.</p><a href="https://github.com/Maida-Kosser/MaidaKosser-Portfolio">View repository ↗</a></dialog></article>
+</div></section><section id="services"><div class="heading"><small>✧ &nbsp; Services</small><h2>What I Can Build <em>for You</em></h2><p>From the first wireframe to a working app and the APIs behind it.</p></div>
+<div class="ticker"><div><span>✧　Web applications　 · 　Mobile apps　 · 　REST APIs　 · 　Dashboards　 · 　Software testing　 · 　Technical documentation　　 </span><span>✧　Web applications　 · 　Mobile apps　 · 　REST APIs　 · 　Dashboards　 · 　Software testing　 · 　Technical documentation　　 </span></div></div><a class="btn outline" href="#contact">Start a project →</a></section><section id="activity"><div class="heading"><small>✧ &nbsp; GitHub activity</small><h2>My Code, <em>Day by Day</em></h2><p>Explore a year of contributions on GitHub.</p></div>
+<div class="terminal"><small>🔴 🟡 🟢</small><a href="https://github.com/Maida-Kosser">@Maida-Kosser ↗</a><h3 id="total">Contributions</h3><div id="calendar"></div><div id="reading"></div><button id="animate">▶ Play timeline</button></div></section>
+<section id="achievements"><div class="heading"><small>✧ &nbsp; Certificates</small><h2>My <em>Achievements</em></h2><p>Select a certificate to verify it with the provider.</p></div>
+<div class="tabs"><button id="carousel" aria-pressed="true">◫ Carousel</button><button id="wall" aria-pressed="false">⊞ Wall</button></div><div class="credentials"><a href="https://www.credly.com/badges/97d33dd8-e63c-422d-8266-06e8044122d5/linked_in_profile"><small>Google / Credly</small><div class="award">✧</div><h3>Google AI Fundamentals</h3>Verify certificate ↗</a>
+<a href="https://quiz.ideagist.com/ideagist-certificate?cert_hash=bc04b253634b7547"><small>HEC / Ideagist</small><div class="award">✧</div><h3>HEC Generative AI Training</h3>Verify certificate ↗</a>
+<a href="https://www.coursera.org/account/accomplishments/verify/BPJ7XKWL1JUZ"><small>Google / Coursera</small><div class="award">✧</div><h3>Google AI Essentials</h3>Verify certificate ↗</a>
+<a href="https://www.coursera.org/account/accomplishments/records/ZHNBX0ZNTC00"><small>Coursera</small><div class="award">✧</div><h3>WordPress Business Blog</h3>Verify certificate ↗</a>
+<a href="https://coursera.org/share/48295418d1b1d604a8ec1d7f294daab8"><small>Coursera</small><div class="award">✧</div><h3>Website Build using WordPress</h3>Verify certificate ↗</a>
+<a href="https://www.udemy.com/certificate/UC-cba4c3d0-a5c8-4b35-a702-689c00405111/"><small>Udemy</small><div class="award">✧</div><h3>Python For Beginners</h3>Verify certificate ↗</a>
+<a href="https://coursera.org/share/bea06b8444a2558fc9672c05ec4ef234"><small>Google / Coursera</small><div class="award">✧</div><h3>Foundations of User Experience Design</h3>Verify certificate ↗</a>
+<a href="https://www.udemy.com/certificate/UC-b7232883-f0a9-4ef9-ab7a-554dc93280f9/"><small>Udemy</small><div class="award">✧</div><h3>Digital Video Editor</h3>Verify certificate ↗</a>
+</div><div class="arrows"><button aria-label="Previous certificate">←</button><span></span><button aria-label="Next certificate">→</button></div></section>
+<section id="contact"><div class="heading"><small>✧ &nbsp; Get in touch</small><h2>Contact <em>Me</em></h2><p>Have a project in mind? Tell me what you’re working on.</p></div>
+<div class="split contact"><div><article><button id="copy" aria-label="Copy email address">⧉</button><small>EMAIL</small><a href="mailto:maidakosser01@gmail.com">maidakosser01@gmail.com</a></article>
+<article><small>LINKEDIN</small><a href="https://www.linkedin.com/in/maida-kosser/">Maida Kosser ↗</a></article>
+<article><h3>Find me online</h3><a href="https://github.com/Maida-Kosser">GitHub ↗</a><a href="Maida-Kosser.pdf" download>Download résumé ↓</a></article></div>
+<form id="message" method="post" action="/api/contact">
+<h3>Send me a message</h3><p>I'll reply to the email address you enter below.</p>
+<div class="pair"><label>Your name<input name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder="Your name"></label>
+<label>Your email<input name="email" required type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"></label></div>
+<label>Subject<input name="subject" required maxlength="120" placeholder="What’s this about?"></label>
+<label>Message<textarea name="message" rows="6" minlength="10" maxlength="3000" required placeholder="Tell me about your project or idea…"></textarea></label>
+<input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
+<p>FormSubmit processes these details to deliver your email. Please leave out sensitive information.</p>
+<button class="btn" type="submit">Send message ↗</button><p role="status" id="status"></p>
+</form></div></section>
+<section id="notes"><div class="heading"><small>✧ &nbsp; From my projects</small><h2>Development <em>Notes</em></h2><p>Short reads on the decisions behind a useful interface.</p></div>
+<div class="work"><article><div class="info"><small>SolarIQ · 1 min read</small><h3>Reading a solar dashboard</h3><p>How to separate current power from daily energy.</p><button data-open="note0">Read note →</button></div><dialog id="note0"><button data-close aria-label="Close">×</button><h3>Reading a solar dashboard</h3><p>Power is a snapshot in kilowatts. Energy in kilowatt-hours adds up over time. Keeping these labels next to the numbers makes it easier to compare the solar output right now with the total for the day. A last-updated time also helps distinguish an idle system from a stale connection.</p></dialog></article><article><div class="info"><small>Phishing Detection · 1 min read</small><h3>Explaining a URL prediction</h3><p>Why an unknown result needs its own state.</p><button data-open="note1">Read note →</button></div><dialog id="note1"><button data-close aria-label="Close">×</button><h3>Explaining a URL prediction</h3><p>A classifier can estimate whether a link looks suspicious. It cannot guarantee that a site is safe. A useful interface distinguishes a low-risk prediction from a failed API request. If the request fails, clear the previous result and offer a retry.</p></dialog></article><article><div class="info"><small>Point of Sale · 1 min read</small><h3>Designing a checkout flow</h3><p>What a cashier needs before confirming a sale.</p><button data-open="note2">Read note →</button></div><dialog id="note2"><button data-close aria-label="Close">×</button><h3>Designing a checkout flow</h3><p>Keep the item name, quantity, unit price and running total visible together. If an item is scanned twice, the cashier should be able to correct its quantity before payment. After checkout, a receipt should reflect the completed transaction even if prices later change.</p></dialog></article></div></section></main>
+<footer><div class="wrap"><div><a class="brand" href="#home"><b>&lt;/&gt;</b>Maida Kosser</a><p>Software engineer building web and mobile applications with React, React Native and Node.js.</p></div>
+<div><a href="#contact">Let’s work together ↗</a><p><a href="https://github.com/Maida-Kosser">GitHub</a>　<a href="https://www.linkedin.com/in/maida-kosser/">LinkedIn</a>　<a href="mailto:maidakosser01@gmail.com">Email</a></p></div>
+<div><span>© <span id="year"></span> Maida Kosser</span> <a href="Maida-Kosser.pdf" download>Résumé ↓</a><button data-open="privacy">Privacy</button><button id="replay">Replay intro</button></div></div></footer>
+<dialog id="privacy"><button data-close aria-label="Close">×</button><h3>Privacy</h3><p>This site remembers your theme and intro preference in this browser. The contact form forwards your name, email, subject and message through <a href="https://formsubmit.co/">FormSubmit</a> to my Gmail inbox so I can reply. You can email me directly instead.</p></dialog>
+<a href="#home" id="top" aria-label="Back to top">↑</a>
 <script src="portfolio.js"></script>
+<script src="scripts/activity-data.js"></script>
+<script src="scripts/sections.js"></script>
+<script src="scripts/contact.js"></script>
 </body></html>
