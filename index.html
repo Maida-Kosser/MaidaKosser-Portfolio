@@ -8,41 +8,58 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body id="home">
+<div id="intro" hidden role="status" aria-label="Loading portfolio">
+<div class="panel"></div><div class="panel"></div>
+<div class="splash"><b>&lt;/&gt;</b><div id="letters"></div>MERN Stack Developer
+<div class="track"><div></div></div><div class="count">Loading <span>0%</span></div></div>
+</div>
 <header><div class="wrap bar">
 <a class="brand" href="#home"><b>&lt;/&gt;</b> Maida Kosser</a>
-<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><details><summary>Skills ﹀</summary><div><a href="#skills">Tech Skills</a><a href="#education">Education</a><a href="#achievements">Achievements</a></div></details><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 <button id="theme" aria-label="Switch color theme">☾</button>
-<a class="btn" href="mailto:maidakosser01@gmail.com">Let’s Talk ↗</a>
+<button id="replay">↻ Intro</button><a class="btn" href="mailto:maidakosser01@gmail.com">✧ &nbsp; Let’s Talk →</a>
 <button id="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">☰</button>
 </div></header>
 <main class="wrap">
 <section class="hero">
 <div>
 <span class="badge">Web &amp; mobile development</span>
-<h1>Hi, I’m<br><em>Maida Kosser</em></h1>
-<h3>MERN Stack Developer<span class="caret"></span></h3>
-<p>I build web and mobile apps with React, React Native and Node.js. I love turning complex data into screens people can understand at a glance.</p>
-<div class="actions"><a class="btn" href="#projects">View Projects ↓</a><a class="btn outline" href="#contact">Get in Touch ↗</a></div>
-<div class="social"><a href="https://github.com/MaidaKosser">GitHub ↗</a><a href="https://www.linkedin.com/in/maida-kosser/">LinkedIn ↗</a></div>
+<h1>Hi, I’m <em>Maida Kosser</em></h1>
+<h3>MERN stack developer building web and mobile apps with React, React Native and Node.js</h3>
+<div class="type">I craft <span id="words">responsive interfaces</span><span class="caret"></span></div>
+<p>I turn complex data into screens people can understand at a glance. I work across the stack, from mobile dashboards and accessible forms to REST APIs and MongoDB.</p>
+<div class="actions"><a class="btn" href="Maida-Kosser.pdf" download>Download Resume &nbsp; ⤓</a><a class="btn outline" href="#contact">Contact Me &nbsp; ✉</a>
+<a class="icon" aria-label="GitHub" href="https://github.com/MaidaKosser"><svg width="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.6 0C17 4.9 18 5.2 18 5.2c.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.4.7 1 .7 2v3.1c0 .3.2.7.8.6A11 11 0 0 0 12 1"/></svg></a>
+<a class="icon" aria-label="LinkedIn" href="https://www.linkedin.com/in/maida-kosser/">in</a>
+<a class="icon" aria-label="View projects" href="#projects">↗</a></div>
 </div>
 <div class="orbit" aria-hidden="true">
 <img src="avatar.png" alt="">
-<i class="react"><svg viewBox="-12 -12 24 24" width="40" fill="none" stroke="currentColor"><ellipse rx="11" ry="4"/><ellipse rx="11" ry="4" transform="rotate(60)"/><ellipse rx="11" ry="4" transform="rotate(120)"/><circle r="1.7" fill="currentColor"/></svg></i>
+<div class="ring"><i class="react"><svg viewBox="-12 -12 24 24" width="40" fill="none" stroke="currentColor"><ellipse rx="11" ry="4"/><ellipse rx="11" ry="4" transform="rotate(60)"/><ellipse rx="11" ry="4" transform="rotate(120)"/><circle r="1.7" fill="currentColor"/></svg></i>
 <i class="ts"><strong>TS</strong></i><i class="js"><strong>JS</strong></i>
 <i class="mongo"><svg width="36" viewBox="0 0 40 44"><path fill="#21ac63" d="M20 0Q-2 24 19 39L20 44L21 39Q42 24 20 0"/><path stroke="white" d="M20 40V15"/></svg></i>
-<span>✦</span><span>✦</span>
-</div>
+<i><span>Node</span></i><i><span>HTML</span></i><i><span>≈</span></i><i><span>Git</span></i></div>
+</div><a class="scroll" href="#about">Scroll<br>﹀</a>
 </section>
-<section id="about"><small>About me</small><h2>From design to delivery</h2>
-<p>I graduated in Software Engineering from GIFT University with a 3.7/4.0 CGPA. My work spans interface design, API development, software testing and technical documentation.</p>
+<section id="about"><small>About me</small><h2>About <em>Me</em></h2>
+<p id="education">I graduated in Software Engineering from GIFT University with a 3.7/4.0 CGPA. My work spans interface design, API development, software testing and technical documentation.</p>
 <div class="grid">
 <article><small>Oct 2025 – Jan 2026</small><h3>U Devs</h3>MERN Stack Developer Intern</article>
 <article><small>Sep – Oct 2025</small><h3>CodeAlpha</h3>Frontend Developer Intern</article>
 <article><small>Sep – Oct 2025</small><h3>Elevvo Pathways</h3>Frontend Web Development Intern</article>
 </div></section>
-<section id="skills"><small>Skills</small><h2>My toolkit</h2>
+<section id="skills"><small>Skills</small><h2>Tech <em>Skills</em></h2>
 <div class="grid"><article><h3>Web &amp; mobile</h3>React · React Native · TypeScript · Expo · Tailwind CSS</article><article><h3>APIs &amp; data</h3>Node.js · Express · NestJS · GraphQL · MongoDB · MySQL</article><article><h3>Design &amp; testing</h3>Figma · Postman · GitHub Actions · Software quality assurance</article></div></section>
-<section id="projects"><small>Portfolio</small><h2>Selected projects</h2>
+<section id="achievements"><small>Courses &amp; certificates</small><h2>My <em>Achievements</em></h2><div class="grid"><a href="https://www.credly.com/badges/97d33dd8-e63c-422d-8266-06e8044122d5/linked_in_profile"><small>Google / Credly</small><h3>Google AI Fundamentals ↗</h3></a>
+<a href="https://quiz.ideagist.com/ideagist-certificate?cert_hash=bc04b253634b7547"><small>HEC / Ideagist</small><h3>HEC Generative AI Training ↗</h3></a>
+<a href="https://www.coursera.org/account/accomplishments/verify/BPJ7XKWL1JUZ"><small>Google / Coursera</small><h3>Google AI Essentials ↗</h3></a>
+<a href="https://www.coursera.org/account/accomplishments/records/ZHNBX0ZNTC00"><small>Coursera</small><h3>WordPress Business Blog ↗</h3></a>
+<a href="https://coursera.org/share/48295418d1b1d604a8ec1d7f294daab8"><small>Coursera</small><h3>Website Build using WordPress ↗</h3></a>
+<a href="https://www.udemy.com/certificate/UC-cba4c3d0-a5c8-4b35-a702-689c00405111/"><small>Udemy</small><h3>Python For Beginners ↗</h3></a>
+<a href="https://coursera.org/share/bea06b8444a2558fc9672c05ec4ef234"><small>Google / Coursera</small><h3>Foundations of User Experience Design ↗</h3></a>
+<a href="https://www.udemy.com/certificate/UC-b7232883-f0a9-4ef9-ab7a-554dc93280f9/"><small>Udemy</small><h3>Digital Video Editor ↗</h3></a>
+</div></section>
+<section id="projects"><small>Portfolio</small><h2>Selected <em>Projects</em></h2>
 <div class="grid">
 <a href="https://github.com/Solar-IQ/solariq-mobile"><small>React Native · MongoDB</small><h3>SolarIQ ↗</h3>I led frontend development for dashboards that show live solar output and billing data.</a>
 <a href="https://github.com/MaidaKosser/Phishing_Detection_System"><small>React · Flask</small><h3>Phishing Detection ↗</h3>Our team built a web interface where users can check a URL for signs of phishing.</a>
@@ -50,21 +67,6 @@
 </div></section>
 <section id="contact"><small>Contact</small><h2>Let’s build something together.</h2><a class="btn" href="mailto:maidakosser01@gmail.com">maidakosser01@gmail.com ↗</a></section>
 </main>
-<script>
-const toggle=document.querySelector('#theme'), menu=document.querySelector('#menu'), nav=document.querySelector('nav');
-function theme(dark){
- document.body.classList.toggle('dark',dark);
- toggle.textContent=dark?'☀':'☾';
-}
-toggle.onclick=()=>{theme(!document.body.classList.contains('dark'));localStorage.theme=document.body.className};
-menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'));
-nav.onclick=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')};
-const links=[...nav.children];
-function highlight(){
- const current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=120).pop();
- for(const a of links)a.classList.toggle('active',a===(innerHeight+scrollY>=document.body.offsetHeight-2?links.at(-1):current));
-}
-addEventListener('scroll',highlight);highlight();
-theme(localStorage.theme==='dark');
-</script>
+<footer>© Maida Kosser · <a href="#home">Back to top ↑</a></footer>
+<script src="portfolio.js"></script>
 </body></html>
