@@ -1,19 +1,14 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import portrait from "@/assets/portrait.webp";
-import { ContactForm } from "@/components/ContactForm";
-import { RestockDemo } from "@/components/RestockDemo";
+import solarHome from "@/assets/solar-home.webp";
+import solarBill from "@/assets/solar-bill.webp";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SkillsExplorer } from "@/components/SkillsExplorer";
 import { TopBar } from "@/components/TopBar";
-import { about, certificates, education, intro, jobs, projects, site, skills, type Project } from "@/content/portfolio";
-
-const featured = projects.filter((p) => p.facts);
-const more = projects.filter((p) => !p.facts);
-
-const field = (p: Project) => ({ "--field": p.color, "--on": p.on }) as CSSProperties;
-
-/* Choosing a question is a native radio button. These rules recolour the page to match, with no script. */
-const recolour = projects.map((p) => `:root:has(#q-${p.slug}:checked){--field:${p.color};--on:${p.on}}`).join("");
+import { StoryShelf } from "@/components/StoryShelf";
+import { RecommendationAlbum } from "@/components/RecommendationAlbum";
+import { about, education, projects, site } from "@/content/portfolio";
 
 const person = {
   "@context": "https://schema.org",
@@ -28,126 +23,19 @@ const person = {
   knowsAbout: ["React", "React Native", "TypeScript", "Node.js"],
 };
 
-function Answer({ project: p, first }: { project: Project; first: boolean }) {
-  return (
-    <div className="answer">
-      {p.shot ? (
-        <Image
-          src={p.shot.src}
-          alt={p.shot.alt}
-          quality={90}
-          sizes={p.phone ? "384px" : "(max-width: 60rem) 95vw, 38vw"}
-          className={p.phone ? "phone" : "screen"}
-          style={{ objectPosition: p.shot.focus }}
-          loading="eager"
-          fetchPriority={first ? "high" : "low"}
-        />
-      ) : (
-        <Steps project={p} />
-      )}
-      <p>
-        <b>{p.name}.</b> {p.short} <a href={`#${p.slug}`}>See the project</a>
-      </p>
-    </div>
-  );
-}
-
-const Steps = ({ project }: { project: Project }) => (
-  <ol className="steps">
-    {project.steps?.map((step) => (
-      <li key={step}>{step}</li>
-    ))}
-  </ol>
-);
-
-const Code = ({ project: p }: { project: Project }) =>
-  p.repo && (
-    <p>
-      <a href={p.repo}>
-        Code on GitHub<span className="sr"> for {p.name}</span>
-      </a>
-    </p>
-  );
-
 export default function Home() {
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: recolour }} />
+      <div className="opening-loader" aria-hidden="true"><div className="loader-orbit"><span className="loader-star">✳</span><span className="loader-initials">mk</span></div><p>MAIDA KOSSER</p><small>Thoughtfully made, from the first line.</small><span className="loader-line" /></div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       <a className="skip" href="#projects">
         Skip to work
       </a>
       <main>
-      <div className="stage" id="home">
-        <TopBar />
-        <h1>{intro}</h1>
-        <fieldset className="ask">
-          <legend className="sr">Pick a question to see the project that answers it</legend>
-          {projects.map((p, i) => (
-            <div key={p.slug}>
-              <input className="sr" type="radio" name="question" id={`q-${p.slug}`} defaultChecked={i === 0} autoComplete="off" />
-              <label htmlFor={`q-${p.slug}`}>{p.question}</label>
-              <Answer project={p} first={i === 0} />
-            </div>
-          ))}
-        </fieldset>
-      </div>
+      <div className="project-opening" id="home"><TopBar /><section className="project-lead"><div className="lead-copy"><p className="kicker">WELCOME TO MAIDA’S DIGITAL STUDIO</p><h1>Real problems.<br /><em>Thoughtful interfaces.</em></h1><p>Step inside my digital studio, where real projects become stories. Explore the screens, decisions and code behind the work I build for web and mobile.</p><div className="lead-tags"><span>React Native</span><span>TypeScript</span><span>Expo</span></div><div className="hero-actions"><a href="#stories">Step into the studio <span aria-hidden="true">↗</span></a><a href="#projects">More projects ↓</a></div><div className="lead-signature"><Image src={portrait} alt="Maida Kosser" sizes="56px" /><span><b>MAIDA KOSSER</b><br />FRONTEND & MERN DEVELOPER</span></div></div><Link className="solar-stage" href="/work/solariq" aria-label="Explore SolarIQ project"><span className="solar-stage-caption">ON THE DESK / SOLARIQ MOBILE</span><span className="solar-orbit solar-orbit-one" aria-hidden="true"/><span className="solar-orbit solar-orbit-two" aria-hidden="true"/><Image className="solar-screen solar-screen-home" src={solarHome} alt="SolarIQ home dashboard showing energy flow" priority sizes="(max-width: 44rem) 45vw, 20vw" /><Image className="solar-screen solar-screen-bill" src={solarBill} alt="SolarIQ estimated electricity bill" sizes="(max-width: 44rem) 36vw, 17vw" /><span className="solar-stamp">A REAL PROJECT<br/><b>01 ↗</b></span></Link></section></div>
 
-        <div id="projects">
-          {featured.map((p) => (
-            <article key={p.slug} id={p.slug} className={p.screens ? "case with-strip" : "case with-desk"} style={field(p)}>
-              <h2 id={p.anchor}>{p.heading ?? p.name}</h2>
-              <div className="say">
-                {p.text.map((t) => (
-                  <p key={t}>{t}</p>
-                ))}
-                {p.study && (
-                  <p>
-                    <Link href={p.study}>Read the {p.name} case study</Link>
-                  </p>
-                )}
-              </div>
-              <dl className="facts">
-                {p.facts?.map(([term, detail]) => (
-                  <div key={term}>
-                    <dt>{term}</dt>
-                    <dd>{detail}</dd>
-                  </div>
-                ))}
-              </dl>
-              {p.screens ? (
-                <div className="strip" tabIndex={0} role="group" aria-label={`${p.name} screens`}>
-                  {p.screens.map((s) => (
-                    <figure key={s.caption}>
-                      <Image src={s.src} alt={s.alt} quality={90} sizes="384px" />
-                      <figcaption>{s.caption}</figcaption>
-                    </figure>
-                  ))}
-                </div>
-              ) : (
-                p.shot && (
-                  <figure className="desk">
-                    <Image src={p.shot.src} alt={p.shot.alt} quality={90} sizes="(max-width: 60rem) 100vw, 60vw" />
-                    <figcaption>{p.shot.caption}</figcaption>
-                  </figure>
-                )
-              )}
-              {p.slug === "store" && <RestockDemo />}
-            </article>
-          ))}
-          <div className="more">
-            {more.map((p) => (
-              <article key={p.slug} id={p.slug} style={field(p)}>
-                <h2>{p.name}</h2>
-                {p.text.map((t) => (
-                  <p key={t}>{t}</p>
-                ))}
-                <Code project={p} />
-                {p.shot ? <Image src={p.shot.src} alt={p.shot.alt} quality={90} sizes="(max-width: 60rem) 100vw, 58vw" className={p.shot.src.width < 600 ? "crop" : "bleed"} /> : <Steps project={p} />}
-              </article>
-            ))}
-          </div>
-        </div>
+        <StoryShelf />
+        <span id="project-solar" /><span id="solariq" /><section id="projects" className="work-gallery"><div className="work-intro"><p className="kicker">MORE WORK / 02—06</p><h2>Ideas, made <em>useful.</em></h2><p>Real problems, thoughtful interfaces and the details behind each project. Choose a story to look closer.</p></div><div className="project-grid">{projects.slice(1).map((p, i) => <article className="project-card" id={p.slug} key={p.slug}><span id={p.anchor} /><Link href={p.study ?? `/work/${p.slug}`} className="project-image" aria-label={`Explore ${p.name} project`}>{p.shot ? <Image src={p.shot.src} alt={p.shot.alt} sizes="(max-width: 44rem) 90vw, 45vw" style={{objectPosition:p.shot.focus}} /> : <div className="project-placeholder"><span>LABLINK / PATIENT WORKFLOW</span><strong>Book a test.<br />Track it.<br /><em>Read the report.</em></strong></div>}<span className="project-arrow" aria-hidden="true">↗</span></Link><div className="project-card-text"><p className="kicker">{String(i + 2).padStart(2, "0")} / {p.short}</p><h3>{p.name}</h3><p>{p.text[0]}</p><Link href={p.study ?? `/work/${p.slug}`}>Explore the story ↗</Link></div></article>)}</div></section>
 
         <section className="me" id="about">
           <Image src={portrait} alt="Portrait of Maida Kosser" sizes="(max-width: 60rem) 90vw, 42vw" />
@@ -158,99 +46,19 @@ export default function Home() {
                 <p key={t}>{t}</p>
               ))}
             </div>
-            <figure id="recommendations">
-              <blockquote>“{about.quote.text}”</blockquote>
-              <figcaption>
-                {about.quote.by}, <a href={about.quote.href}>on LinkedIn</a>
-              </figcaption>
-            </figure>
+            <Link className="about-more" href="/experience">More about my journey ↗</Link>
           </div>
         </section>
 
-        <div className="plain">
-          <section className="jobs" id="experience">
-            <h2>Experience</h2>
-            <ol>
-              {jobs.map((j) => (
-                <li key={j.at}>
-                  <h3>
-                    {j.role}, {j.at}
-                  </h3>
-                  <p>
-                    {j.when}
-                    {j.did && `. ${j.did}`}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </section>
-          <section className="can" id="skills">
-            <h2 id="services">What I use</h2>
-            <dl>
-              {skills.map(([where, what]) => (
-                <div key={where}>
-                  <dt>{where}</dt>
-                  <dd>{what}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-          <section className="learn" id="education">
-            <h2>Education and training</h2>
-            <div>
-              <h3>
-                {education.degree}, {education.school}
-              </h3>
-              <p>{education.grade}</p>
-            </div>
-            <div id="achievements">
-              <ul>
-                {certificates.filter((c) => c.main).map((c) => <Certificate key={c.name} {...c} />)}
-              </ul>
-              <details>
-                <summary>{certificates.filter((c) => !c.main).length} shorter courses</summary>
-                <ul>
-                  {certificates.filter((c) => !c.main).map((c) => <Certificate key={c.name} {...c} />)}
-                </ul>
-              </details>
-            </div>
-          </section>
-        </div>
+        <section className="practice" id="approach"><div className="practice-heading"><p className="kicker">WHAT GOES INTO THE WORK / 01—04</p><h2>Good software is a collection of <em>small, thoughtful decisions.</em></h2><p>From the first sketch to the details that make an interface feel right, here is how I bring an idea to life.</p></div><div className="practice-list"><article><span>01 / DISCOVER</span><h3>Start with people.</h3><p>Understand the task, the context and the question someone needs answered.</p></article><article><span>02 / DESIGN</span><h3>Make the path clear.</h3><p>Turn requirements and wireframes into responsive, usable interfaces.</p></article><article><span>03 / BUILD</span><h3>Connect the pieces.</h3><p>Build with React and React Native, with APIs and data where the project needs them.</p></article><article><span>04 / REFINE</span><h3>Care about the edges.</h3><p>Check empty states, validation and the small details that support everyday use.</p></article></div></section>
+        <SkillsExplorer />
+        <section className="services-section" id="services"><div className="home-section-head"><div><p className="kicker">HOW I CAN HELP</p><h2>Let’s make it <em>work beautifully.</em></h2></div><p>From an early idea to a useful interface, here are a few ways we can work together.</p></div><div className="service-grid"><article><span>01 / WEB</span><h3>Web applications</h3><p>Responsive React interfaces and practical dashboards for everyday workflows.</p></article><article><span>02 / MOBILE</span><h3>Mobile experiences</h3><p>React Native screens that bring useful information closer to users.</p></article><article><span>03 / CONNECT</span><h3>APIs & data</h3><p>Connecting interfaces to Node.js, REST APIs and databases.</p></article><article><span>04 / REFINE</span><h3>Testing & documentation</h3><p>Clear documentation and attention to the details that help software work well.</p></article></div><a href="/contact">Let’s discuss your idea ↗</a></section>
+        <section className="profile-teaser"><div><p className="kicker">MORE ABOUT MAIDA</p><h2>More than <em>the work.</em></h2><p>Explore my experience and education, or browse my learning credentials.</p></div><div className="profile-teaser-links"><Link href="/experience">Experience ↗</Link><Link href="/certificates">Certificates ↗</Link></div></section>
+        <RecommendationAlbum />
       </main>
 
-      <footer className="reply" id="contact">
-        <div>
-          <h2>What do you need to ask?</h2>
-          <p className="say">If you’re hiring for a React or React Native role, I’d love to hear about the team and what you’re building.</p>
-          <a className="mail" href={`mailto:${site.email}`}>
-            {site.email}
-          </a>
-          <p className="links">
-            <a href={site.github} id="activity">
-              GitHub
-            </a>
-            <a href={site.linkedin}>LinkedIn</a>
-            <a href={site.resume}>Résumé (PDF)</a>
-          </p>
-        </div>
-        <ContactForm />
-        <p className="end">Maida Kosser, Gujranwala, 2026</p>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
 
-function Certificate({ name, by, when, href }: (typeof certificates)[number]) {
-  return (
-    <li>
-      <b>{name}</b>
-      <span>
-        {by}
-        {when && `, ${when}`}
-      </span>
-      <a href={href}>
-        Verify<span className="sr"> {name}</span>
-      </a>
-    </li>
-  );
-}

@@ -128,6 +128,7 @@ export const projects: Project[] = [
     on: ink,
     shot: { src: inventory, alt: "555 Management System sign-in screen", focus: "50% 40%" },
     text: ["Stock, orders, payments, returns and ledgers for an auto parts business. I build the interface with one other developer: the order and payment flows, printable receipts, and making it work on a phone. React, TypeScript and Tailwind CSS."],
+    repo: "https://github.com/moazam-attiq/555-Management-System",
   },
 ];
 
@@ -149,7 +150,8 @@ export const about = {
   heading: "I check the empty screen first",
   text: [
     "What does it show when there’s no data, when the connection drops, or when someone typed the wrong number? On a checkout, a cashier should be able to change a quantity without restarting the sale.",
-    "I studied software engineering at GIFT University, started out in frontend internships, and moved into the APIs behind the screens at U Devs.",
+    "I studied software engineering at GIFT University, graduating with a 3.7 CGPA. I started with frontend internships at CodeAlpha and Elevvo Pathways, then worked across React, Express and MongoDB at U Devs.",
+    "From leading the mobile frontend for SolarIQ to building software for a local store, I enjoy bringing design, development, testing and documentation together around the people who will use the result.",
   ],
   quote: {
     text: "She consistently demonstrated strong analytical skills and a solid understanding of core concepts.",
@@ -166,7 +168,7 @@ export const jobs = [
 
 export const skills: [string, string][] = [
   ["For screens", "React, React Native, Expo, TypeScript, Tailwind CSS."],
-  ["For servers", "Node.js, Express, REST, some GraphQL and NestJS."],
+  ["For servers", "Node.js, Express, REST APIs and GraphQL."],
   ["For data", "MongoDB, MySQL, SQLite, Firebase."],
   ["Around the work", "Figma, Git, Postman, GitHub Actions, Vercel."],
 ];
@@ -192,3 +194,5 @@ export const restockItems: [string, number][] = [
   ["LED panel, 24W", 5],
   ["Double socket", 6],
 ];
+
+export const toolsUsed = ["Git", "GitHub", "VS Code", "Figma", "Postman", "GitHub Actions", "Vercel", "Jira", "WordPress", "Streamlit"];

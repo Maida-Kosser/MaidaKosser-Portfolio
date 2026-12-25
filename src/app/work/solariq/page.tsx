@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import home from "@/assets/solar-home.webp";
 import { TopBar } from "@/components/TopBar";
+import { SolarScreenExplorer } from "@/components/SolarScreenExplorer";
+import { ProjectLayers } from "@/components/ProjectLayers";
 import { projects, site } from "@/content/portfolio";
 
 const project = projects.find((p) => p.slug === "solariq")!;
@@ -100,17 +102,8 @@ export default function SolarIQ() {
           </div>
         </section>
 
-        <section className="screens">
-          <h2>One screen for each follow-up question</h2>
-          <div className="trio">
-            {project.screens?.slice(1).map((s) => (
-              <figure key={s.caption}>
-                <Image src={s.src} alt={s.alt} quality={90} sizes="(max-width: 44rem) 80vw, 28vw" />
-                <figcaption>{s.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
+        <SolarScreenExplorer />
+        <ProjectLayers layers={[{ label: "The need", title: "A clearer view of home energy.", detail: "Solar users need to understand their production, battery and electricity bill together." }, { label: "The interface", title: "Energy flow comes first.", detail: "The mobile dashboard brings the panels, battery, home and grid together before showing the day's totals." }, { label: "My contribution", title: "Leading the mobile frontend.", detail: "I built the first version of most mobile screens, including sign-up, pairing, home, billing and notifications. My teammates connected them to live data." }, { label: "The tools", title: "Building for mobile.", detail: "React Native, Expo, TypeScript, React Query and Zustand, connected to a shared Express and MongoDB API." }]} />
 
         <section>
           <h2>Screens first, then shared parts</h2>

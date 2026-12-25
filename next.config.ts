@@ -16,6 +16,7 @@ const csp = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  devIndicators: false,
   images: { qualities: [75, 90] },
   async headers() {
     return [

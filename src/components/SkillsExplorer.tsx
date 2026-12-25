@@ -1,0 +1,15 @@
+"use client";
+
+import { useState } from "react";
+const entries = [
+  ["HTML", "Frontend", "Semantic structure and forms"], ["CSS", "Frontend", "Responsive layouts and motion"], ["JavaScript", "Frontend", "Interactive interfaces"], ["TypeScript", "Frontend", "Typed application code"], ["React", "Frontend", "Reusable web interfaces"], ["React Native", "Frontend", "Mobile screens and navigation"], ["Tailwind CSS", "Frontend", "Responsive interface styling"],
+  ["Node.js", "Backend & data", "Server-side JavaScript"], ["Express", "Backend & data", "API routes and middleware"], ["GraphQL", "Backend & data", "Queries and APIs"], ["MongoDB", "Backend & data", "Document data"], ["MySQL", "Backend & data", "Relational data"], ["SQLite", "Backend & data", "Local application data"], ["Firebase", "Backend & data", "App data and services"], ["Python", "Backend & data", "Data and classification projects"],
+  ["Figma", "Tools & design", "Wireframes and interface design"], ["Git", "Tools & design", "Version control"], ["GitHub", "Tools & design", "Code collaboration"], ["Postman", "Tools & design", "API testing"], ["Vercel", "Tools & design", "Preview and deployment"], ["VS Code", "Tools & design", "Development workspace"], ["Jira", "Tools & design", "Project tracking"], ["WordPress", "Tools & design", "Website building"], ["GitHub Actions", "Tools & design", "Automated workflows"], ["Streamlit", "Tools & design", "Interactive data apps"],
+];
+const filters = ["All", "Frontend", "Backend & data", "Tools & design"];
+export function SkillsExplorer() {
+  const [active, setActive] = useState("All");
+  const [paused, setPaused] = useState(false);
+  const visible = entries.filter((item) => active === "All" || item[1] === active);
+  return <section className="skill-explorer" id="skills"><div className="skill-heading"><div><p className="kicker">MY TOOLKIT</p><h2>Skills & <em>technologies.</em></h2><p>From interfaces to APIs, data and the tools around the work.</p></div><button className="rail-toggle" type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? "Play tools animation" : "Pause tools animation"}</button></div><div className={`skill-rail ${paused ? "is-paused" : ""}`} aria-hidden="true"><div>{[...entries.slice(0, 12), ...entries.slice(0, 12)].map((item, i) => <span key={`${item[0]}-${i}`}>✳ {item[0]}</span>)}</div></div><div className="skill-filters" aria-label="Filter skills">{filters.map((filter) => <button type="button" key={filter} aria-pressed={active === filter} onClick={() => setActive(filter)}>{filter}<span>{filter === "All" ? entries.length : entries.filter((item) => item[1] === filter).length}</span></button>)}</div><div className="skill-results" aria-live="polite"><span className="sr">{visible.length} skills shown</span>{visible.map(([name, category, description]) => <article key={name}><span className="skill-symbol" aria-hidden="true">{name.slice(0, 2)}</span><div><small>{category}</small><h3>{name}</h3><p>{description}</p></div></article>)}</div></section>;
+}

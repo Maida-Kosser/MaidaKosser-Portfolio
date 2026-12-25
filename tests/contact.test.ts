@@ -33,7 +33,7 @@ test("returns only permitted fields and does not report delivery", async () => {
   assert.equal(result.code, 200);
   assert.deepEqual(result.data, {
     validated: true,
-    fields: { name: valid.name, email: valid.email, _subject: "Portfolio | Enquiry", message: valid.message },
+    fields: { name: valid.name, email: valid.email, _replyto: valid.email, _subject: "A new portfolio enquiry: Enquiry", _template: "table", message: valid.message },
   });
 });
 

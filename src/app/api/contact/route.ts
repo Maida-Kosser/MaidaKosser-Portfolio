@@ -49,6 +49,6 @@ export async function POST(request: Request) {
   // The recipient is fixed in the site. Never accept provider control fields from the form.
   return reply(200, {
     validated: true,
-    fields: { name: name.trim(), email: email.trim(), _subject: `Portfolio | ${subject.trim()}`, message: message.trim() },
+    fields: { name: name.trim(), email: email.trim(), _replyto: email.trim(), _subject: `A new portfolio enquiry: ${subject.trim()}`, _template: "table", message: message.trim() },
   });
 }

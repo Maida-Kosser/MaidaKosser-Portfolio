@@ -26,6 +26,7 @@ export function ContactForm() {
     setStatus("Sending…");
     const slow = setTimeout(() => setStatus("Still sending. Please keep this tab open."), 8000);
     const signal = AbortSignal.timeout(115000);
+    let submitted = false;
     try {
       const check = await fetch("/api/contact", {
         method: "POST",
@@ -40,10 +41,11 @@ export function ContactForm() {
         return;
       }
       // Submitted once from the visitor's browser. Never retried after a timeout, which could send it twice.
+      submitted = true;
       const receipt = await fetch(`https://formsubmit.co/ajax/${site.email}`, {
         method: "POST",
-        headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify(result.fields),
+        headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: new URLSearchParams(result.fields),
         credentials: "omit",
         signal,
       });
@@ -55,7 +57,7 @@ export function ContactForm() {
       form.current?.reset();
       setStatus("Thank you. Your message was accepted for delivery.");
     } catch {
-      fallback("The mail service did not confirm this message. It may still arrive. You can also send it from your email app.");
+      fallback(submitted ? "We could not confirm delivery. Your message may still arrive; please wait before trying again." : "We could not connect to the contact form. You can send your message using your email app.");
     } finally {
       clearTimeout(slow);
       setBusy(false);
@@ -64,16 +66,17 @@ export function ContactForm() {
 
   return (
     <form ref={form} onSubmit={send} onInput={() => draft && setDraft(mailto())} aria-busy={busy} method="post" action="/api/contact">
-      <label>
-        Your name
+      <div className="form-heading"><span>YOUR NOTE TO ME</span><span>✳</span></div>
+      <div className="contact-row"><label>
+        Your name *
         <input name="name" required minLength={2} maxLength={80} autoComplete="name" readOnly={busy} />
       </label>
       <label>
-        Your email
+        Your email *
         <input name="email" type="email" required maxLength={254} autoComplete="email" readOnly={busy} />
-      </label>
+      </label></div>
       <label>
-        Subject
+        What’s this about? *
         <input name="subject" required maxLength={120} readOnly={busy} />
       </label>
       <label>
@@ -81,15 +84,10 @@ export function ContactForm() {
         <textarea name="message" required minLength={10} maxLength={3000} rows={6} readOnly={busy} />
       </label>
       <input name="website" type="text" tabIndex={-1} autoComplete="off" hidden />
-      <button disabled={busy}>{busy ? "Sending…" : "Send message"}</button>
+      <button disabled={busy}>{busy ? "Sending…" : "Send your note ↗"}</button>
       <p role="status">{status}</p>
       {draft && <a href={draft}>Open the message in your email app</a>}
-      <details>
-        <summary>What happens to your details</summary>
-        <p>
-          The form sends your name, email, subject and message through <a href="https://formsubmit.co/">FormSubmit</a> to my Gmail inbox so I can reply. This site keeps no copy. Please leave out anything sensitive, or email me directly.
-        </p>
-      </details>
+      <p className="contact-privacy">Messages are processed by <a href="https://formsubmit.co/">FormSubmit</a>. Please leave out sensitive information.</p>
     </form>
   );
 }
