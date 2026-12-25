@@ -45,19 +45,15 @@ export default function SolarIQ() {
       <main>
       <div className="study-top" style={{ "--field": project.color, "--on": project.on } as CSSProperties}>
         <TopBar />
-        <h1>SolarIQ</h1>
+        <div className="solar-study-heading"><Link className="detail-back solar-back" href="/#projects">← All projects</Link><h1>SolarIQ</h1></div>
         <div className="say">
-          <p>Solar Energy Monitoring and Management Platform — a final-year team project connecting a mobile app, admin portal and OEM portal.</p>
+          <p>Solar Energy Monitoring and Management Platform — a final-year project connecting a mobile app, admin portal and OEM portal.</p>
         </div>
         <dl className="facts">
           <div><dt>Project</dt><dd>{project.status}</dd></div>
           <div>
             <dt>My part</dt>
             <dd>React Native mobile frontend, API integration assistance, testing and technical documentation</dd>
-          </div>
-          <div>
-            <dt>Team</dt>
-            <dd>Moazam Attiq, Ammar Qaiser, Ibrahim Iyaz and me</dd>
           </div>
           <div>
             <dt>When</dt>
@@ -109,7 +105,7 @@ export default function SolarIQ() {
         <ProjectWalkthrough name="SolarIQ" src="/walkthroughs/solariq.webm" steps={["Mobile energy monitoring", "Battery & billing analytics", "Installer tools & satellite roof analysis", "Admin and OEM portals"]} />
         <SolarRoles />
         <SolarScreenExplorer />
-        <ProjectLayers layers={[{ label: "The need", title: "A clearer view of home energy.", detail: "Solar users need to understand their production, battery and electricity bill together." }, { label: "The interface", title: "Energy flow comes first.", detail: "The mobile dashboard brings the panels, battery, home and grid together before showing the day's totals." }, { label: "My contribution", title: "Leading the mobile frontend.", detail: "I built the first version of most mobile screens, including sign-up, pairing, home, billing and notifications. My teammates were responsible for backend and IoT development." }, { label: "The tools", title: "Building for mobile.", detail: "React Native, Expo, TypeScript, React Query and Zustand, connected to a shared Express and MongoDB API." }]} />
+        <ProjectLayers layers={[{ label: "The need", title: "A clearer view of home energy.", detail: "Solar users need to understand their production, battery and electricity bill together." }, { label: "The interface", title: "Energy flow comes first.", detail: "The mobile dashboard brings the panels, battery, home and grid together before showing the day's totals." }, { label: "My contribution", title: "Leading the mobile frontend.", detail: "I built the first version of most mobile screens, including sign-up, pairing, home, billing and notifications. My scope was the mobile frontend and integration support." }, { label: "The tools", title: "Building for mobile.", detail: "React Native, Expo, TypeScript, React Query and Zustand, connected to a shared Express and MongoDB API." }]} />
 
         <section>
           <h2>Screens first, then shared parts</h2>
@@ -130,7 +126,7 @@ export default function SolarIQ() {
             ))}
           </ol>
           <div className="say credit">
-            <p>My teammates completed the backend and IoT development, including bill calculation and battery analytics. I assisted with API integration alongside my mobile frontend work.</p>
+            <p>My personal contribution was the mobile frontend, API integration assistance, documentation and testing. The web portals and backend/IoT services are presented as parts of the complete system.</p>
             <p>My focus was the mobile interface: turning the pairing process and energy readings into screens people could navigate and understand. React Query and Zustand supported the mobile app; Express and MongoDB supported the shared API.</p>
           </div>
         </section>
@@ -138,8 +134,8 @@ export default function SolarIQ() {
           <p className="kicker">TESTING / DOCUMENTATION / LEARNING</p>
           <h2>Clarity beyond the screen</h2>
           <div className="say">
-            <p>Alongside the mobile frontend, I contributed to technical documentation and software testing, identifying UI issues and supporting bug fixes as the team developed the platform.</p>
-            <p>A key design challenge was making a complex energy system understandable on a small screen. The mobile experience uses a visual energy flow, short pairing steps, and shared UI components to make the information easier to navigate.</p><p>My takeaway: bring interface design, API integration, testing and documentation together early, especially when different teammates own different parts of the system.</p>
+            <p>Alongside the mobile frontend, I contributed to technical documentation and software testing, identifying UI issues and supporting bug fixes during platform development.</p>
+            <p>A key design challenge was making a complex energy system understandable on a small screen. The mobile experience uses a visual energy flow, short pairing steps, and shared UI components to make the information easier to navigate.</p><p>My takeaway: bring interface design, API integration, testing and documentation together early, especially when different system components need to work together.</p>
           </div>
         </section>
       </div>

@@ -67,11 +67,11 @@ export const projects: Project[] = [
     shot: { src: solarAnalyzer, alt: "SolarIQ solar analyzer with production and consumption chart", caption: "Solar analyzer" },
     heading: "SolarIQ puts the roof, the battery and the bill in one app",
     text: [
-      "Homes with solar in Pakistan tend to check the inverter in one app, the bill in another and the tariff somewhere else. Four of us joined them into one, and I focused on the React Native mobile frontend, assisting with API integration, documentation and testing.",
-      "Between January and June 2026 I implemented mobile screens including sign-up, inverter pairing, the home dashboard, battery, billing and notifications. My teammates handled backend and IoT development.",
+      "Homes with solar in Pakistan tend to check the inverter in one app, the bill in another and the tariff somewhere else. SolarIQ brings them into one platform, and I focused on the React Native mobile frontend, assisting with API integration, documentation and testing.",
+      "Between January and June 2026 I implemented mobile screens including sign-up, inverter pairing, the home dashboard, battery, billing and notifications. The platform connects to shared backend and IoT services.",
     ],
     facts: [
-      ["Team", "Four people, final-year project at GIFT University"],
+      ["Project", "Final-year project at GIFT University"],
       ["App", "React Native, Expo, TypeScript, React Query, Zustand"],
       ["Behind it", "One Express and MongoDB API, shared with two web portals"],
     ],
@@ -119,7 +119,7 @@ export const projects: Project[] = [
     ],
     facts: [
       ["Status", "In development"],
-      ["Built with", "React, TypeScript, React Query and Zustand, with Node.js and a local SQLite database"],
+      ["Built with", "React, TypeScript, React Query, Zustand and IndexedDB browser-local data"],
       ["Exports", "Receipts and price lists as PDF"],
     ],
   },
@@ -149,7 +149,7 @@ export const projects: Project[] = [
   {
     slug: "lablink",
     name: "LabLink",
-    status: "Academic team project",
+    status: "Academic mobile application",
     question: "How can I book a laboratory test?",
     short: "A phone app for patients.",
     color: "#0f6b62",
@@ -159,10 +159,10 @@ export const projects: Project[] = [
     screens: [
       { src: labTests, alt: "LabLink patient test catalogue", caption: "Browse available tests" },
       { src: labCheckout, alt: "LabLink checkout with booking summary and confirmation", caption: "Confirm the booking" },
-      { src: labAdmin, alt: "LabLink administration screen with test orders", caption: "Team-built admin screen" },
+      { src: labAdmin, alt: "LabLink administration screen with test orders", caption: "Administration and test orders" },
     ],
     steps: ["Sign in", "Choose a test", "Book the test", "Track status", "Receive reports"],
-    text: ["Our team built a React Native mobile application for laboratory test booking, supported by Firebase authentication and Firestore, with documented status tracking and report delivery."],
+    text: ["A React Native mobile application for laboratory test booking, supported by Firebase authentication and Firestore, with documented status tracking and report delivery."],
     repo: "https://github.com/Maida-Kosser/LabLink",
   },
 
@@ -171,7 +171,7 @@ export const projects: Project[] = [
 export const site = {
   name: "Maida Kosser",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://maidakosser-portfolio.vercel.app").replace(/\/$/, ""),
-  title: "Maida Kosser | Software Engineer & MERN Stack Developer",
+  title: "Maida Kosser | MERN Stack Developer",
   description: "Maida Kosser is a Software Engineer and MERN Stack Developer in Gujranwala, Pakistan, focused on frontend, mobile and full-stack applications, testing and documentation.",
   email: "maidakosser01@gmail.com",
   github: "https://github.com/Maida-Kosser",

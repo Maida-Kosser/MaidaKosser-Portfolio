@@ -20,7 +20,7 @@ const captures = [
 
 const roles = [
   { name: "User", client: "Mobile application", stack: "React Native", detail: "Home users explore their solar production, battery information, billing and notifications.", credit: "My focus: mobile frontend, API integration assistance, testing and documentation." },
-  { name: "Admin", client: "Admin portal", stack: "React.js", detail: "Administrators use a dedicated web portal to manage the platform.", credit: "Collaborative project: this portal is not presented as my personal work." },
+  { name: "Admin", client: "Admin portal", stack: "React.js", detail: "Administrators use a dedicated web portal to manage platform activity, configure tariffs and onboard OEM accounts.", credit: "Explore the administration features and their relationship to the shared platform." },
   { name: "OEM", client: "OEM portal", stack: "React.js", detail: "Equipment makers use a dedicated web portal to explore connected users and system variants.", credit: "Collaborative project: this portal is not presented as my personal work." },
 ];
 
@@ -40,12 +40,12 @@ export function SolarRoles() {
         <div className="architecture-api"><strong>Shared REST API</strong><span>Node.js · Express.js</span></div>
         <div className="architecture-trunk" aria-hidden="true"/>
         <div className="architecture-data"><div><strong>MongoDB</strong><span>Application data</span></div><div><strong>Solar / IoT services</strong><span>Energy readings</span></div></div>
-        <p className="architecture-note">Backend and IoT development were completed by teammates.</p>
+        <p className="architecture-note">All three clients connect to shared application and energy-data services.</p>
       </div>
       <div className="architecture-role" aria-live="polite"><h3>{role.client}</h3><p>{role.detail}</p><p className="architecture-credit">{role.credit}</p></div>
       <div className="role-capture">
         {captures[active].length > 1 && <div className="capture-tabs" aria-label="Select portal screenshot">{captures[active].map((shot, i) => <button type="button" key={shot.alt} aria-pressed={capture === i} onClick={() => setCapture(i)}>{shot.alt}</button>)}</div>}
-        <figure><Image key={screen.alt} src={screen.src} alt={screen.alt} sizes="(max-width: 60rem) 95vw, 65rem" /><figcaption>{screen.alt} · Team project capture</figcaption><ScreenshotViewer shots={captures[active]} index={capture} /></figure>
+        <figure><Image key={screen.alt} src={screen.src} alt={screen.alt} sizes="(max-width: 60rem) 95vw, 65rem" /><figcaption>{screen.alt} · Application screenshot</figcaption><ScreenshotViewer shots={captures[active]} index={capture} /></figure>
       </div>
     </section>
   );
