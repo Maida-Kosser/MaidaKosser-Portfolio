@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Concept B: Swiss Modernism</title>
+<style>
+@font-face{font-family:Schibsted;src:url(assets/fonts/Schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{
+  --white:#fff;--black:#000;--green:#00a35b;--deep:#00713f;--pale:#e3f3ea;--grey:#5b625e;
+  --u:clamp(1rem,2.2vw,2.5rem);          /* gutter and module */
+  --s1:clamp(1rem,.96rem + .2vw,1.125rem);
+  --s2:clamp(1.25rem,1.1rem + .65vw,1.75rem);
+  --s3:clamp(2rem,1.3rem + 2.8vw,4rem);
+  --s4:clamp(4.5rem,13.2vw,15rem);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{background:var(--white);color:var(--black);font:400 var(--s1)/1.5 Schibsted,Helvetica,Arial,sans-serif}
+::selection{background:var(--green);color:#000}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--deep);text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:9}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--u);padding-inline:var(--u)}
+
+nav{position:sticky;top:0;background:#fff;z-index:5}
+nav a{text-decoration:none;font-weight:600;padding-block:1.05rem}
+nav a:hover{text-decoration:underline}
+nav a:nth-child(1){grid-column:1/5}nav a:nth-child(2){grid-column:7}nav a:nth-child(3){grid-column:8/10}nav a:nth-child(4){grid-column:10}nav a:nth-child(5){grid-column:11/13}
+
+/* poster */
+.poster{min-height:calc(100svh - 3.75rem);grid-template-rows:auto 1fr auto;position:relative}
+.field{grid-column:7/13;grid-row:1/4;background:var(--green);margin-right:calc(var(--u)*-1);position:relative;overflow:hidden}
+.field img{position:absolute;bottom:0;left:50%;height:96%;width:auto;max-width:none;transform:translateX(-50%)}
+h1{grid-column:1/7;grid-row:1;font-size:var(--s4);letter-spacing:-.045em;line-height:.86;margin-left:-.05em;padding-top:.06em}
+.what{grid-column:1/6;grid-row:3;padding-bottom:var(--u);font-size:var(--s2);line-height:1.28;letter-spacing:-.012em;font-weight:500}
+.what p+p{margin-top:1em}
+
+.band{padding-block:clamp(4rem,9vw,8.5rem)}
+.band>h2{grid-column:1/13;font-size:var(--s3);margin-bottom:clamp(1.75rem,4vw,3.5rem)}
+.side{grid-column:1/5}.side h2{font-size:var(--s3)}.body{grid-column:7/13}
+
+/* matrix: which tool was used on which piece of work */
+.matrix{grid-column:1/13;overflow-x:auto}
+table{border-collapse:separate;border-spacing:3px;width:100%;min-width:60rem;table-layout:fixed}
+th{font-weight:500;text-align:left;font-size:1rem}
+thead th{font-size:.9375rem;letter-spacing:-.02em;vertical-align:bottom;padding:0 .25rem .5rem 0;line-height:1.15}
+thead tr:first-child th{color:var(--grey)}
+col.name{width:19%}
+tbody th{font-weight:600;padding-right:1rem}
+tbody th a{text-decoration:none;display:block;padding:.65rem 0}tbody th a:hover{text-decoration:underline}
+td{height:3.1rem;background:var(--pale);transition:background .15s}
+td.y{background:var(--black)}td.o{background:var(--green)}
+tr:hover td:not(.y,.o){background:#c9e8d7}
+.key{grid-column:1/13;display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-top:1.25rem;color:var(--grey)}
+.key i{display:inline-block;width:1rem;height:1rem;margin-right:.5rem;vertical-align:-.12em}
+.key p:last-child{max-width:44rem}
+
+/* work sheets */
+.sheet{row-gap:clamp(1.5rem,3vw,2.5rem);padding-block:clamp(2.5rem,5vw,4.5rem)}
+.sheet h3{font-size:var(--s3)}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.25rem;align-content:start}
+.sheet dt{color:var(--grey)}
+.sheet .txt p+p{margin-top:1em}
+.solar{background:var(--green)}
+.solar dt{color:#000}.solar a:hover{color:#fff}
+.solar h3{grid-column:1/7;font-size:clamp(3.5rem,9.5vw,10rem);letter-spacing:-.045em;line-height:.86}
+.solar .txt{grid-column:1/5;grid-row:2;font-size:var(--s2);line-height:1.32;font-weight:500;letter-spacing:-.01em}
+.solar dl{grid-column:1/5;grid-row:3;align-self:end}
+.solar .p{grid-row:1/4}.solar .p img{width:100%;border-radius:1.25rem}
+.solar .p figcaption{margin-top:.75rem;line-height:1.35}
+.p1{grid-column:7/10}.p2{grid-column:10/13;padding-top:clamp(3rem,10vw,10rem)}
+.store h3{grid-column:1/9}
+.store .txt{grid-column:9/13;grid-row:1/3}
+.store dl{grid-column:1/9}
+.store figure{grid-column:1/13;margin-left:calc(var(--u)*-1)}
+.store figure img{width:100%}.store figcaption{padding:.75rem 0 0 var(--u);color:var(--grey)}
+.rest{row-gap:clamp(3rem,6vw,5.5rem);padding-bottom:clamp(4rem,9vw,8.5rem)}
+.rest h3{font-size:var(--s2);margin-bottom:.6rem}
+.rest .crop{overflow:hidden;background:var(--pale);margin-bottom:1rem;position:relative}
+.r1 .crop{padding:clamp(1rem,3vw,2.75rem) clamp(1rem,3vw,2.75rem) 0}
+.rest .crop img{width:100%;height:100%;object-fit:cover;object-position:top}
+.rest p+p{margin-top:.5rem;color:var(--grey)}
+.r1{grid-column:1/8}.r1 .crop{aspect-ratio:16/9}
+.r2{grid-column:9/13}.r2 .crop{aspect-ratio:1/1.05}.r2 .crop img{object-position:0 0}
+.r3{grid-column:1/5;align-self:end}.r4{grid-column:7/13}.r4 .crop{aspect-ratio:16/8}.r4 .crop img{object-position:50% 45%}
+.flow{list-style:none;padding:0;display:grid;gap:3px;margin-bottom:1rem}
+.flow li{background:var(--pale);padding:1.1rem 1rem;font-weight:600;font-size:var(--s2);letter-spacing:-.02em}
+.flow li:nth-child(2){margin-left:16.6%}.flow li:nth-child(3){margin-left:33.3%;background:var(--green)}
+
+/* months drawn to scale */
+.time{grid-column:1/13;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;row-gap:.6rem}
+.time span{color:var(--grey);border-top:3px solid #000;padding-top:.4rem}
+.time div{padding:1rem;background:#000;color:#fff;min-height:7.5rem}
+.time div b{display:block;line-height:1.2;margin-bottom:.35rem}
+.time .j1,.time .j2{background:var(--pale);color:#000}.time .u{background:#000}.time .f{background:var(--green);color:#000}
+.j1{grid-column:1/3}.j2{grid-column:1/3}.u{grid-column:2/6}.f{grid-column:6/11}
+.black{background:#000;color:#fff}.black a:hover{color:var(--green)}
+.black .g>h2{grid-column:1/5}
+.black .bio{grid-column:5/13;font-size:var(--s2);line-height:1.36;letter-spacing:-.01em}
+.black .bio p+p{margin-top:1em}
+.black blockquote{margin-top:2.5rem;font-weight:600}.black cite{display:block;font:400 var(--s1)/1.4 Schibsted;margin-top:.6rem;letter-spacing:0}
+.creds{list-style:none;padding:0}
+.creds li{display:grid;grid-template-columns:8.5rem minmax(0,1fr) auto;gap:1rem;padding-block:.8rem;border-top:1px solid #000}
+.creds li:last-child{border-bottom:1px solid #000}
+.creds b{display:block}.creds a{padding-inline:.2rem}
+footer{background:var(--green);padding-block:clamp(3rem,7vw,6rem) 1.5rem;row-gap:3rem}
+footer h2{grid-column:1/7;font-size:var(--s3)}
+footer .mail{grid-column:1/7;align-self:end;font-size:var(--s2);font-weight:600;overflow-wrap:anywhere}
+footer .mail div{display:flex;flex-wrap:wrap;gap:0 1.5rem;font:500 var(--s1)/1.5 Schibsted;margin-top:.75rem}footer .mail div a{padding-block:.6rem}
+footer a:hover{color:#fff}
+footer form{grid-column:7/13;grid-row:1/3;display:grid;grid-template-columns:1fr 1fr;gap:1rem var(--u)}
+label{display:grid;gap:.35rem;font-weight:600}label.w,footer form p{grid-column:1/-1}
+input,textarea{font:400 1rem/1.4 Schibsted;border:0;border-radius:0;background:#fff;color:#000;padding:.85rem;width:100%;caret-color:var(--deep)}
+textarea{min-height:9rem;resize:vertical}
+footer :focus-visible{outline-color:#000}
+button{font:700 1rem Schibsted;background:#000;color:#fff;border:0;padding:1.05rem 1.5rem;cursor:pointer;justify-self:start}
+button:hover{background:#fff;color:#000}
+.end{grid-column:1/13}
+
+@media(max-width:56rem){
+  nav.g{display:flex;gap:1.25rem}nav a:first-child{margin-right:auto}nav a:nth-child(4){display:none}
+  .poster{grid-template-rows:auto auto auto;min-height:0}
+  h1{grid-column:1/13;font-size:min(27vw,13rem);padding-bottom:1.25rem}
+  .field{grid-column:3/13;grid-row:2;height:52svh;min-height:20rem}
+  .what{grid-column:1/13;padding-top:1.25rem}
+  .side,.body{grid-column:1/13}.side{margin-bottom:1.5rem}
+  .solar h3,.solar .txt,.solar dl{grid-column:1/13;grid-row:auto}
+  .solar .p{grid-row:auto}.p1{grid-column:1/7}.p2{grid-column:7/13;padding-top:4rem}
+  .store h3,.store dl,.store .txt{grid-column:1/13;grid-row:auto}
+  .store figure{margin-right:calc(var(--u)*-1);overflow:hidden}.store figure img{width:165%;max-width:none}
+  .r1,.r2,.r3,.r4{grid-column:1/13}
+  .r2{grid-column:3/13}
+  .black .g>h2,.black .bio{grid-column:1/13}
+  .time{grid-template-columns:repeat(10,minmax(0,1fr))}
+  .time span{font-size:0}.time span:nth-child(1),.time span:nth-child(5){font-size:1rem;white-space:nowrap}
+  .time div{padding:.7rem;min-height:0}
+  .time .j1,.time .j2{grid-column:1/8}.time .u{grid-column:2/11}.time .f{grid-column:4/11;grid-row:auto!important;order:3}.time .u{order:2}.time .j1,.time .j2{order:1}
+  .creds li{grid-template-columns:minmax(0,1fr) auto}.creds time{grid-column:1/-1;color:var(--grey)}
+  footer h2,footer .mail,footer form{grid-column:1/13;grid-row:auto}
+}
+@media(max-width:30rem){footer form{grid-template-columns:1fr}
+  /* the matrix turns into a list of names per project instead of a sideways scroll */
+  table{min-width:0;display:block}thead,colgroup{display:none}tbody,tr,th{display:block}
+  tr{display:flex;flex-wrap:wrap;gap:3px;padding-block:.5rem .9rem}tbody th{flex:0 0 100%;font-size:var(--s2);letter-spacing:-.02em}
+  td{display:none}td.y,td.o{display:block;height:auto;padding:.45rem .65rem;color:#fff}td.o{color:#000}
+  td.y::after,td.o::after{content:attr(data-t)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+<nav class="g" aria-label="Main"><a href="#top">Maida Kosser</a><a href="#work">Work</a><a href="#time">Experience</a><a href="../Maida-Kosser.pdf">Résumé</a><a href="#contact">Contact</a></nav>
+<main id="top">
+<header class="g poster">
+  <h1>Maida<br>Kosser</h1>
+  <div class="field"><img src="assets/portrait.webp" width="1100" height="1100" alt="Portrait of Maida Kosser"></div>
+  <div class="what"><p>I build web and mobile interfaces in React and React Native, and the Node.js services behind them. I led the mobile frontend for SolarIQ.</p><p>Software engineer, Gujranwala, Pakistan</p></div>
+</header>
+
+<section class="g band" aria-labelledby="m">
+  <h2 id="m">Seven pieces of work,<br>and what each one used</h2>
+  <div class="matrix" tabindex="0" role="region" aria-labelledby="m"><table id="matrix"></table></div>
+  <div class="key"><p><i style="background:#000"></i>Used</p><p><i style="background:var(--green)"></i>Used on the project I led the frontend for</p><p>I’ve also worked with GraphQL, NestJS, Tailwind CSS, Postman, GitHub Actions and Vercel.</p></div>
+</section>
+
+<section id="work" aria-label="Selected work">
+  <article class="g sheet solar" id="p-solar">
+    <h3>SolarIQ</h3>
+    <div class="txt"><p>One phone app for solar production, battery health and the electricity bill, for homes in Pakistan that otherwise check each one somewhere else.</p></div>
+    <dl><dt>Role</dt><dd>Led the mobile frontend, team of four</dd><dt>Data</dt><dd>Inverter readings through the Solarman API</dd><dt>App</dt><dd>React Query for fetching, Zustand for session and device state</dd><dt>Server</dt><dd>One REST API shared with two web portals</dd><dt>Date</dt><dd>Spring 2026, final year project</dd></dl>
+    <figure class="p p1"><img src="assets/solar-home.webp" width="376" height="702" alt="SolarIQ home screen with live energy flow and daily totals"><figcaption>Which way power is moving, then the day’s totals</figcaption></figure>
+    <figure class="p p2"><img src="assets/solar-battery.webp" width="376" height="672" alt="SolarIQ battery screen with cycle count and health metrics"><figcaption>Battery cycles, temperature, voltage and state of health</figcaption></figure>
+  </article>
+  <article class="g sheet store" id="p-store">
+    <h3>Butt Sanitary &amp;<br>Electric Store</h3>
+    <dl><dt>Status</dt><dd>In development</dd><dt>Storage</dt><dd>Local SQLite behind Node.js</dd><dt>Exports</dt><dd>Receipts and price lists as PDF</dd></dl>
+    <div class="txt"><p>What does the person behind the counter need to see at a glance?</p><p>For this store: what’s running low, and which payments are still due. The dashboard puts restock alerts beside the day’s figures so neither needs a separate report.</p></div>
+    <figure><img src="assets/store.webp" width="1366" height="800" loading="lazy" alt="Store dashboard with stock value, product and customer totals and a restock list"><figcaption>Dashboard with sample records</figcaption></figure>
+  </article>
+  <div class="g rest">
+    <article class="r1" id="p-phish"><div class="crop"><img src="assets/scanner.webp" width="1366" height="800" loading="lazy" alt="Phishing detection page with a field for the URL to scan"></div><h3>Phishing Detection</h3><p>A React page sends a URL to a Flask API, which runs it through a trained classifier and returns a prediction. Team project.</p><p><a href="https://github.com/Maida-Kosser/Phishing_Detection_System">Code on GitHub</a></p></article>
+    <article class="r2" id="p-pos"><div class="crop"><img src="assets/pos-crop.webp" width="465" height="505" loading="lazy" alt="Point of sale catalogue with product search"></div><h3>Point of Sale</h3><p>Requirements, Figma wireframes, then a working checkout with stock and receipts.</p><p><a href="https://github.com/Maida-Kosser/Point-of-Sale-System">Code on GitHub</a></p></article>
+    <article class="r3" id="p-lab"><ol class="flow"><li>Book a test</li><li>Track it</li><li>Read the report</li></ol><h3>LabLink</h3><p>A phone app for booking diagnostic tests, built on Firebase.</p><p><a href="https://github.com/Maida-Kosser/LabLink">Code on GitHub</a></p></article>
+    <article class="r4" id="p-555"><div class="crop"><img src="assets/inventory.webp" width="1366" height="800" loading="lazy" alt="555 Management System sign-in screen"></div><h3>555 Management System</h3><p>Stock levels for an auto parts business, kept current as items move during the day.</p></article>
+  </div>
+</section>
+
+<section class="g band" id="time" style="padding-top:0">
+  <h2>Experience</h2>
+  <div class="time"><span>Sep 2025</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan 2026</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+    <div class="j1"><b>CodeAlpha</b>Frontend Developer Intern</div>
+    <div class="f" style="grid-row:2/4"><b>SolarIQ</b>Final year project, spring 2026. Led the mobile frontend.</div>
+    <div class="j2"><b>Elevvo Pathways</b>Frontend Web Development Intern</div>
+    <div class="u"><b>U Devs</b>MERN Stack Developer Intern. React components, Express routes and MongoDB queries.</div>
+  </div>
+</section>
+
+<section class="black"><div class="g band">
+  <h2>About</h2><div class="bio"><p>I studied software engineering at GIFT University, where I learned to plan software before building it. My internships started in frontend and moved into the APIs behind the screens.</p><p>I pay attention to what happens when a screen has no data, a connection drops, or someone needs to correct an entry.</p><blockquote>“She consistently demonstrated strong analytical skills and a solid understanding of core concepts.”<cite>Moazam Attiq, classmate. <a href="https://www.linkedin.com/in/maida-kosser/details/recommendations/">Read it on LinkedIn</a></cite></blockquote></div>
+</div></section>
+
+<section class="g band">
+  <div class="side"><h2>Education</h2><p style="margin-top:1rem">Software Engineering, GIFT University<br>CGPA 3.7 of 4.0</p></div>
+  <ul class="creds body">
+    <li><time>Mar 2026</time><span><b>HEC Generative AI Training</b>Top Performer, cohort 2, Pak Angels</span><a href="https://quiz.ideagist.com/ideagist-certificate?cert_hash=bc04b253634b7547">Verify</a></li>
+    <li><time>Aug 2025</time><span><b>Google AI Essentials</b>Coursera</span><a href="https://www.coursera.org/account/accomplishments/verify/BPJ7XKWL1JUZ">Verify</a></li>
+    <li><time>Jan 2024</time><span><b>Foundations of User Experience Design</b>Google on Coursera</span><a href="https://coursera.org/share/bea06b8444a2558fc9672c05ec4ef234">Verify</a></li>
+    <li><time>Also</time><span><b>Five shorter courses</b>Python, WordPress, AI fundamentals, video editing</span><a href="https://www.linkedin.com/in/maida-kosser/">LinkedIn</a></li>
+  </ul>
+</section>
+</main>
+<footer class="g" id="contact">
+  <h2>Hiring for a React or React Native role?</h2>
+  <div class="mail"><a href="mailto:maidakosser01@gmail.com">maidakosser01@gmail.com</a><div><a href="https://github.com/Maida-Kosser">GitHub</a><a href="https://www.linkedin.com/in/maida-kosser/">LinkedIn</a><a href="../Maida-Kosser.pdf">Résumé (PDF)</a></div></div>
+  <form onsubmit="event.preventDefault();this.querySelector('[role=status]').textContent='This is a design specimen, so nothing was sent.'">
+    <label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label class="w">Message<textarea name="message" required></textarea></label>
+    <button>Send message</button><p role="status">FormSubmit delivers this to my inbox. Please leave out anything sensitive.</p>
+  </form>
+  <p class="end">Maida Kosser, 2026</p>
+</footer>
+<script>
+/* The matrix is drawn from data, so a new project is one more line. */
+const groups={Interface:['React','React Native','TypeScript','JavaScript'],Server:['Node.js','Express','Python, Flask','PHP'],Data:['MongoDB','SQLite','MySQL','Firebase'],Design:['Figma']};
+const work=[
+ ['SolarIQ','#p-solar',['React','React Native','TypeScript','MongoDB'],1],
+ ['Butt Sanitary & Electric','#p-store',['React','TypeScript','Node.js','SQLite']],
+ ['U Devs internship','#time',['React','Node.js','Express','MongoDB']],
+ ['Phishing Detection','#p-phish',['React','Python, Flask']],
+ ['Point of Sale','#p-pos',['JavaScript','PHP','MySQL','Figma']],
+ ['LabLink','#p-lab',['React Native','JavaScript','Firebase']],
+ ['555 Management System','#p-555',['React','TypeScript']]];
+const tools=Object.values(groups).flat();
+document.querySelector('#matrix').innerHTML=
+ '<colgroup><col class="name">'+tools.map(()=>'<col>').join('')+'</colgroup><thead><tr><th></th>'+
+ Object.entries(groups).map(([g,t])=>`<th scope="colgroup" colspan="${t.length}">${g}</th>`).join('')+'</tr><tr><th scope="col"><span style="position:absolute;left:-99rem">Project</span></th>'+
+ tools.map(t=>`<th scope="col">${t}</th>`).join('')+'</tr></thead><tbody>'+
+ work.map(([n,h,u,lead])=>`<tr><th scope="row"><a href="${h}">${n.replace('&','&amp;')}</a></th>`+tools.map(t=>u.includes(t)?`<td class="${lead?'o':'y'}" data-t="${t}"><span style="position:absolute;left:-99rem">Used</span></td>`:'<td></td>').join('')+'</tr>').join('')+'</tbody>';
+</script>
+</body>
+</html>
