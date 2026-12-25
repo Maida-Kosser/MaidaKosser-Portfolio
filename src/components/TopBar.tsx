@@ -38,7 +38,7 @@ export function TopBar() {
   }, [open]);
   return (
     <header className="top" ref={header}>
-      <Link className="brand" href="/" onClick={() => setOpen(false)}><span className="brand-symbol">mk<span aria-hidden="true">✳</span></span><span>{site.name}<small>SOFTWARE ENGINEER</small></span></Link>
+      <Link className="brand" href="/" onClick={() => setOpen(false)}><span className="brand-symbol">mk<span aria-hidden="true">✳</span></span><span>{site.name}<small>MERN STACK DEVELOPER</small></span></Link>
       <nav className="desktop-nav" aria-label="Main navigation">
         <Link href="/#projects">Projects</Link><Link href="/#about">About</Link><Link href="/#skills">Skills</Link><Link className="nav-contact" href="/contact">Let&apos;s talk ↗</Link>
       </nav>

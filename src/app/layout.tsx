@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import { site } from "@/content/portfolio";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
@@ -33,7 +34,7 @@ export const viewport: Viewport = { themeColor: "#f8f2f5", colorScheme: "light d
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${mona.variable} ${schibsted.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body id="top"><script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("portfolio-theme");document.documentElement.dataset.theme=t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}` }} />{children}<SiteFooter /><a className="back-to-top" href="#top" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span></a></body>
+      <body id="top"><Script id="portfolio-theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("portfolio-theme");document.documentElement.dataset.theme=t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}` }} />{children}<SiteFooter /><a className="back-to-top" href="#top" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span></a></body>
     </html>
   );
 }

@@ -26,7 +26,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
-      <a className="skip" href="#projects">
+      <a className="skip" href="#stories">
         Skip to work
       </a>
       <main>
@@ -34,19 +34,19 @@ export default function Home() {
         <TopBar />
         <section className="project-lead">
           <div className="lead-copy">
-            <div className="hero-identity"><span className="hero-name">Maida Kosser</span><span>Software Engineer | MERN Stack Developer</span><span>Gujranwala, Pakistan</span></div>
+            <div className="hero-identity"><div className="hero-role"><span className="hero-role-dot" aria-hidden="true"/>MERN STACK DEVELOPER <span className="hero-role-separator" aria-hidden="true"/><span className="hero-location">Gujranwala, Pakistan</span></div><span className="hero-name">Maida <em>Kosser</em><span className="hero-signature-star" aria-hidden="true">✳</span></span></div>
             <h1>I turn complex ideas into <em>engineered digital experiences.</em></h1>
             <p>I’m Maida Kosser, a Software Engineer and MERN Stack Developer focused on building thoughtful interfaces, full-stack applications, and reliable digital solutions.</p>
-            <div className="hero-actions"><a href="#projects">Explore My Work</a><Link href="/contact">Let&apos;s Connect</Link><a href={site.resume} download>Download CV</a></div>
+            <div className="hero-actions"><a href="#stories">Explore My Work <span aria-hidden="true">↗</span></a><Link href="/contact">Let&apos;s Connect</Link><a href={site.resume} download>Download CV</a></div>
           </div>
           <EngineeringBlueprint />
         </section>
       </div>
 
 
+        <StoryShelf />
         <section id="projects" className="work-gallery"><div className="work-intro"><p className="kicker">SELECTED PROJECTS</p><h2>Ideas, made <em>useful.</em></h2><p>Real problems, thoughtful interfaces and the details behind each project. Choose a story to look closer.</p></div><div className="project-grid">{projects.map((p, i) => <article className="project-card" id={p.slug} key={p.slug}>{p.anchor && <span id={p.anchor} />}<Link href={p.study ?? `/work/${p.slug}`} className="project-image" aria-label={`Explore ${p.name} project`}>{p.shot ? <ProjectPreview shots={p.phone && p.screens ? [p.shot, ...p.screens.filter(shot => shot.src.src !== p.shot?.src.src).slice(0,2)] : [p.shot]} /> : <div className="project-placeholder"><span>{p.name} / WORKFLOW</span><strong>{p.steps?.slice(0, 3).map((step) => <span key={step}>{step}.<br /></span>)}</strong></div>}<span className="project-arrow" aria-hidden="true">↗</span></Link><div className="project-card-text"><p className="kicker">{String(i + 1).padStart(2, "0")} / {p.short}</p><h3>{p.name}</h3><p>{p.text[0]}</p>{p.live && <a className="project-live" href={p.live}>Live application ↗</a>}<Link href={p.study ?? `/work/${p.slug}`}>Explore the story ↗</Link></div></article>)}</div></section>
 
-        <StoryShelf />
         <section className="me" id="about">
           <Image src={portrait} alt="Portrait of Maida Kosser" sizes="(max-width: 60rem) 90vw, 42vw" />
           <div>

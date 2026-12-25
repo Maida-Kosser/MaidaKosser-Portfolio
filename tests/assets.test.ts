@@ -13,8 +13,8 @@ test("all local asset imports resolve", () => {
   }
 });
 
-test("both walkthroughs have a WebM video and image poster", () => {
-  for (const slug of ["solariq", "lablink"]) {
+test("all four walkthroughs have a WebM video and image poster", () => {
+  for (const slug of ["solariq", "lablink", "555-management-system", "store"]) {
     const video = readFileSync(`public/walkthroughs/${slug}.webm`);
     const poster = readFileSync(`public/walkthroughs/${slug}.webp`);
     assert.equal(video.subarray(0, 4).toString("hex"), "1a45dfa3");

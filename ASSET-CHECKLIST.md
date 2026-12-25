@@ -49,3 +49,10 @@ This update supersedes earlier screenshot availability entries above.
 - [x] Desktop (1440px), mobile (390px), and tablet home (768px) checked in browser. All ten primary routes rendered without horizontal overflow at 1440px and 390px. SolarIQ modules, portal selection, mobile menu, quality filters, theme switching, gallery navigation and both videos were checked.
 - [ ] Delivery through the external contact mail provider not exercised with a real message. Required-field validation and API tests checked.
 - [ ] No new POS or internal 555 screen supplied; remaining screenshot requests unchanged.
+
+## Updated project presentation
+- [x] SolarIQ: 19 actual mobile/Admin/OEM captures included in 92-second annotated video. Repeated team labels removed; personal frontend contribution remains separately identified.
+- [x] LabLink: peer project details streamlined; patient app, test selection, checkout and administration are shown in 19-second annotated video and feature explorer.
+- [x] 555 and Butt Sanitary: implementation narratives reviewed against the local frontend code, with 7 and 6 interactive feature explanations respectively. Both have 29-second videos with the existing genuine capture and clearly labelled illustrative workflows.
+- [ ] User will upload additional 555 and Butt Sanitary screenshots to src/assets. Map them to the appropriate feature in src/content/feature-stories.ts and update scripts/generate-walkthroughs.mjs only after reviewing for private data. Regenerate specific videos with `node scripts/generate-walkthroughs.mjs 555-management-system store`.
+- [x] Browser checked four video player durations and feature navigation; mobile store screenshot viewer opened successfully.
