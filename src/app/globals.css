@@ -865,3 +865,23 @@ html[data-theme="dark"] .album-peek { background:#381d38; border-color:#704b67; 
 .experience-list li::before { content:""; position:absolute; left:-2rem; top:.35rem; width:.9rem; height:.9rem; border:3px solid #f8f0f6; border-radius:50%; background:#ae6a9d; box-shadow:0 0 0 1px #ae6a9d; }
 html[data-theme="dark"] .experience-list::before { background:linear-gradient(#e49acc,#66455e); }
 html[data-theme="dark"] .experience-list li::before { border-color:#211027; background:#e49acc; box-shadow:0 0 0 1px #e49acc; }
+
+/* SolarIQ role exploration */
+.solar-roles { padding: clamp(2rem, 5vw, 5rem); border: 1px solid currentColor; border-radius: 1.5rem; }
+.solar-roles-grid { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: 1rem; margin-top: 2rem; }
+.solar-role-buttons { display: grid; gap: .5rem; }
+.solar-role-buttons button { display: flex; gap: 1rem; align-items: center; padding: 1rem; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: .75rem; text-align: left; cursor: pointer; }
+.solar-role-buttons button[aria-pressed="true"] { background: #593a75; color: #fff; border-color: #593a75; }
+.solar-role-buttons button:focus-visible { outline: 3px solid #a875d0; outline-offset: 3px; }
+.solar-role-detail { padding: clamp(1.5rem, 4vw, 3rem); border-radius: 1rem; background: rgba(136, 96, 170, .12); }
+.solar-role-detail h3 { margin: .75rem 0; }
+.solar-role-credit { margin-top: 1.5rem; }
+@media (max-width: 44rem) { .solar-roles-grid { grid-template-columns: 1fr; } }
+
+/* A light blueprint texture keeps the studio identity while exposing the engineering story. */
+.project-lead { background-image: linear-gradient(rgba(119, 89, 143, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(119, 89, 143, .07) 1px, transparent 1px); background-size: 3rem 3rem; }
+.hero-actions { flex-wrap: wrap; }
+.case-notes { display: grid; gap: 1.25rem; }
+.case-notes article { border-left: 2px solid #8a659f; padding: .25rem 0 .25rem 1.25rem; }
+.case-notes h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+.contact-page .contact-intro > a + a { margin-left: 1.5rem; }

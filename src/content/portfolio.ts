@@ -19,6 +19,7 @@ export type Project = {
   question: string;
   /** One line under the opening image. */
   short: string;
+  status?: string;
   /** Field colour from the product's own interface, and the text colour that reads on it. */
   color: string;
   on: string;
@@ -44,6 +45,7 @@ export const projects: Project[] = [
   {
     slug: "solariq",
     name: "SolarIQ",
+    status: "Academic · Final-year project",
     question: "How much did my panels make?",
     short: "I led the mobile frontend.",
     color: "#1d4fe0",
@@ -72,6 +74,7 @@ export const projects: Project[] = [
   {
     slug: "store",
     name: "Butt Sanitary & Electric Store",
+    status: "In development",
     question: "What’s running low in the shop?",
     short: "In development.",
     color: "#b3202e",
@@ -111,6 +114,7 @@ export const projects: Project[] = [
   {
     slug: "lablink",
     name: "LabLink",
+    status: "Academic project",
     question: "Is my lab report ready?",
     short: "A phone app for patients.",
     color: "#0f6b62",
