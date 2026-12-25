@@ -6,6 +6,7 @@ import home from "@/assets/solar-home.webp";
 import { TopBar } from "@/components/TopBar";
 import { SolarScreenExplorer } from "@/components/SolarScreenExplorer";
 import { ProjectLayers } from "@/components/ProjectLayers";
+import { SolarRoles } from "@/components/SolarRoles";
 import { projects, site } from "@/content/portfolio";
 
 const project = projects.find((p) => p.slug === "solariq")!;
@@ -47,6 +48,7 @@ export default function SolarIQ() {
           <p>A phone app that shows a home what its solar panels are making, how the battery is doing, and roughly what the electricity bill will be.</p>
         </div>
         <dl className="facts">
+          <div><dt>Project</dt><dd>{project.status}</dd></div>
           <div>
             <dt>My part</dt>
             <dd>Led the frontend of the mobile app</dd>
@@ -102,6 +104,7 @@ export default function SolarIQ() {
           </div>
         </section>
 
+        <SolarRoles />
         <SolarScreenExplorer />
         <ProjectLayers layers={[{ label: "The need", title: "A clearer view of home energy.", detail: "Solar users need to understand their production, battery and electricity bill together." }, { label: "The interface", title: "Energy flow comes first.", detail: "The mobile dashboard brings the panels, battery, home and grid together before showing the day's totals." }, { label: "My contribution", title: "Leading the mobile frontend.", detail: "I built the first version of most mobile screens, including sign-up, pairing, home, billing and notifications. My teammates connected them to live data." }, { label: "The tools", title: "Building for mobile.", detail: "React Native, Expo, TypeScript, React Query and Zustand, connected to a shared Express and MongoDB API." }]} />
 
@@ -124,7 +127,16 @@ export default function SolarIQ() {
             ))}
           </ol>
           <div className="say credit">
-            <p>The API integration, bill calculation and battery model were my teammates’ work. The app needed both halves.</p>
+            <p>My teammates led the backend, bill calculation and battery model. I assisted with API integration alongside my mobile frontend work.</p>
+            <p>My focus was the mobile interface: turning the pairing process and energy readings into screens people could navigate and understand. React Query and Zustand supported the mobile app; Express and MongoDB supported the shared API.</p>
+          </div>
+        </section>
+        <section>
+          <p className="kicker">TESTING / DOCUMENTATION / LEARNING</p>
+          <h2>Clarity beyond the screen</h2>
+          <div className="say">
+            <p>Alongside the mobile frontend, I contributed to technical documentation and software testing, identifying UI issues and supporting bug fixes as the team developed the platform.</p>
+            <p>A key challenge was making a complex energy system understandable on a small screen. The experience reinforced the value of clear states, shared components and close collaboration between frontend and backend work.</p>
           </div>
         </section>
       </div>
