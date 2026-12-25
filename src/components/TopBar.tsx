@@ -1,27 +1,49 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { site } from "@/content/portfolio";
 
 const sections = [
-  ["Stories", "/#stories"], ["Work", "/#projects"], ["About", "/#about"],
+  ["Projects", "/#projects"], ["Stories", "/#stories"], ["About", "/#about"],
   ["Experience", "/experience#experience"], ["Skills", "/#skills"],
-  ["Education", "/experience#education"], ["Certificates", "/certificates"], ["Tools", "/#skills"],
-  ["Recommendations", "/#recommendations"], ["Services", "/#services"], ["Contact", "/contact"],
+  ["Education", "/experience#education"], ["Certificates", "/certificates"],
+  ["Engineering workflow", "/#approach"], ["Recommendations", "/#recommendations"],
+  ["Services", "/#services"], ["Contact", "/contact"],
 ];
 
 export function TopBar() {
   const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    };
+    const outside = (event: PointerEvent) => {
+      if (!(event.target instanceof Node) || header.current?.contains(event.target)) return;
+      setOpen(false);
+    };
+    document.addEventListener("keydown", close);
+    document.addEventListener("pointerdown", outside);
+    return () => {
+      document.removeEventListener("keydown", close);
+      document.removeEventListener("pointerdown", outside);
+    };
+  }, [open]);
   return (
-    <header className="top">
-      <Link className="brand" href="/" onClick={() => setOpen(false)}><span className="brand-symbol">mk<span>✳</span></span><span>{site.name}<small>SOFTWARE ENGINEER</small></span></Link>
+    <header className="top" ref={header}>
+      <Link className="brand" href="/" onClick={() => setOpen(false)}><span className="brand-symbol">mk<span aria-hidden="true">✳</span></span><span>{site.name}<small>SOFTWARE ENGINEER</small></span></Link>
       <nav className="desktop-nav" aria-label="Main navigation">
-        <Link href="/#projects">Projects</Link><Link href="/#about">About</Link><Link href="/#skills">Skills</Link><Link className="nav-contact" href="/contact">Let’s talk ↗</Link>
+        <Link href="/#projects">Projects</Link><Link href="/#about">About</Link><Link href="/#skills">Skills</Link><Link className="nav-contact" href="/contact">Let&apos;s talk ↗</Link>
       </nav>
-      <div className="header-actions"><ThemeToggle /><button className="menu-toggle" type="button" aria-expanded={open} aria-controls="section-menu" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"} <span aria-hidden="true">{open ? "×" : "+"}</span></button></div>
-      {open && <nav className="section-menu" id="section-menu" aria-label="All sections">{sections.map(([label, href], i) => <Link key={label} href={href} onClick={() => setOpen(false)}><span>{String(i + 1).padStart(2, "0")}</span>{label}<span aria-hidden="true">↗</span></Link>)}<a href={site.resume}>Resume (PDF) ↗</a></nav>}
+      <div className="header-actions"><ThemeToggle /><button ref={toggle} className="menu-toggle" type="button" aria-expanded={open} aria-controls="section-menu" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"} <span aria-hidden="true">{open ? "×" : "+"}</span></button></div>
+      <nav className="section-menu" id="section-menu" aria-label="All sections" hidden={!open}>{sections.map(([label, href]) => <Link key={label} href={href} onClick={() => setOpen(false)}>{label}<span aria-hidden="true">↗</span></Link>)}<a href={site.resume} download>Download CV <span aria-hidden="true">↓</span></a></nav>
     </header>
   );
 }

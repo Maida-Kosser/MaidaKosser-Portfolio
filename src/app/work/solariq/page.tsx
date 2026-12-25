@@ -2,10 +2,12 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import home from "@/assets/solar-home.webp";
+import analyzer from "@/assets/solar analyzer.png";
+import devices from "@/assets/device manage.png";
 import { TopBar } from "@/components/TopBar";
 import { SolarScreenExplorer } from "@/components/SolarScreenExplorer";
 import { ProjectLayers } from "@/components/ProjectLayers";
+import { ProjectWalkthrough } from "@/components/ProjectWalkthrough";
 import { SolarRoles } from "@/components/SolarRoles";
 import { projects, site } from "@/content/portfolio";
 
@@ -45,13 +47,13 @@ export default function SolarIQ() {
         <TopBar />
         <h1>SolarIQ</h1>
         <div className="say">
-          <p>A phone app that shows a home what its solar panels are making, how the battery is doing, and roughly what the electricity bill will be.</p>
+          <p>Solar Energy Monitoring and Management Platform — a final-year team project connecting a mobile app, admin portal and OEM portal.</p>
         </div>
         <dl className="facts">
           <div><dt>Project</dt><dd>{project.status}</dd></div>
           <div>
             <dt>My part</dt>
-            <dd>Led the frontend of the mobile app</dd>
+            <dd>React Native mobile frontend, API integration assistance, testing and technical documentation</dd>
           </div>
           <div>
             <dt>Team</dt>
@@ -63,10 +65,10 @@ export default function SolarIQ() {
           </div>
           <div>
             <dt>Built with</dt>
-            <dd>React Native, Expo, TypeScript, React Query, Zustand</dd>
+            <dd>React Native, React.js, Node.js, Express.js, MongoDB</dd>
           </div>
         </dl>
-        <Image src={home} alt="SolarIQ home screen" quality={90} sizes="(max-width: 44rem) 90vw, 25rem" loading="eager" fetchPriority="high" />
+        <Image src={analyzer} alt="SolarIQ solar analyzer screen" quality={90} sizes="(max-width: 44rem) 90vw, 25rem" loading="eager" fetchPriority="high" />
       </div>
 
       <div id="story" className="study">
@@ -94,9 +96,9 @@ export default function SolarIQ() {
         </section>
 
         <section className="night">
-          <Image src={home} alt="Energy flow at 8:58 in the evening: panels 0 W, battery 100%, house using 1.0 kW, grid marked Buy" quality={90} sizes="(max-width: 44rem) 90vw, 26rem" />
+          <Image src={devices} alt="SolarIQ connected device management screen" quality={90} sizes="(max-width: 44rem) 90vw, 26rem" />
           <div>
-            <h2>The home screen at two minutes to nine</h2>
+            <h2>Connected devices, at a glance</h2>
             <div className="say">
               <p>The panels are at zero, the battery is at 100%, and the house is using 1.0 kW. Listed as numbers, you’d have to join those up yourself.</p>
               <p>So the energy flow comes first. Panels, battery, house and grid sit around the inverter, and a line lights up where power is moving. The day’s totals follow underneath.</p>
@@ -104,9 +106,10 @@ export default function SolarIQ() {
           </div>
         </section>
 
+        <ProjectWalkthrough name="SolarIQ" src="/walkthroughs/solariq.webm" steps={["Mobile energy monitoring", "Battery & billing analytics", "Installer tools & satellite roof analysis", "Admin and OEM portals"]} />
         <SolarRoles />
         <SolarScreenExplorer />
-        <ProjectLayers layers={[{ label: "The need", title: "A clearer view of home energy.", detail: "Solar users need to understand their production, battery and electricity bill together." }, { label: "The interface", title: "Energy flow comes first.", detail: "The mobile dashboard brings the panels, battery, home and grid together before showing the day's totals." }, { label: "My contribution", title: "Leading the mobile frontend.", detail: "I built the first version of most mobile screens, including sign-up, pairing, home, billing and notifications. My teammates connected them to live data." }, { label: "The tools", title: "Building for mobile.", detail: "React Native, Expo, TypeScript, React Query and Zustand, connected to a shared Express and MongoDB API." }]} />
+        <ProjectLayers layers={[{ label: "The need", title: "A clearer view of home energy.", detail: "Solar users need to understand their production, battery and electricity bill together." }, { label: "The interface", title: "Energy flow comes first.", detail: "The mobile dashboard brings the panels, battery, home and grid together before showing the day's totals." }, { label: "My contribution", title: "Leading the mobile frontend.", detail: "I built the first version of most mobile screens, including sign-up, pairing, home, billing and notifications. My teammates were responsible for backend and IoT development." }, { label: "The tools", title: "Building for mobile.", detail: "React Native, Expo, TypeScript, React Query and Zustand, connected to a shared Express and MongoDB API." }]} />
 
         <section>
           <h2>Screens first, then shared parts</h2>
@@ -127,7 +130,7 @@ export default function SolarIQ() {
             ))}
           </ol>
           <div className="say credit">
-            <p>My teammates led the backend, bill calculation and battery model. I assisted with API integration alongside my mobile frontend work.</p>
+            <p>My teammates completed the backend and IoT development, including bill calculation and battery analytics. I assisted with API integration alongside my mobile frontend work.</p>
             <p>My focus was the mobile interface: turning the pairing process and energy readings into screens people could navigate and understand. React Query and Zustand supported the mobile app; Express and MongoDB supported the shared API.</p>
           </div>
         </section>
@@ -136,7 +139,7 @@ export default function SolarIQ() {
           <h2>Clarity beyond the screen</h2>
           <div className="say">
             <p>Alongside the mobile frontend, I contributed to technical documentation and software testing, identifying UI issues and supporting bug fixes as the team developed the platform.</p>
-            <p>A key challenge was making a complex energy system understandable on a small screen. The experience reinforced the value of clear states, shared components and close collaboration between frontend and backend work.</p>
+            <p>A key design challenge was making a complex energy system understandable on a small screen. The mobile experience uses a visual energy flow, short pairing steps, and shared UI components to make the information easier to navigate.</p><p>My takeaway: bring interface design, API integration, testing and documentation together early, especially when different teammates own different parts of the system.</p>
           </div>
         </section>
       </div>
@@ -144,7 +147,7 @@ export default function SolarIQ() {
 
       <footer className="study-end">
         <p>
-          <Link href="/#store">Next, the store dashboard</Link>
+          <Link href="/work/555-management-system">Next, 555 Management System</Link>
         </p>
         <p>
           <a href={`mailto:${site.email}`}>Ask me about SolarIQ</a>

@@ -1,23 +1,52 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import { ScreenshotViewer } from "@/components/ScreenshotViewer";
+import mobile from "@/assets/solar analyzer.png";
+import adminDashboard from "@/assets/solar-dashboard-public.webp";
+import adminLogin from "@/assets/solar-loginpage-public.webp";
+import adminTariffs from "@/assets/solar-tariff-page-public.webp";
+import adminAddOem from "@/assets/solar-add-oem-public.webp";
+import oemLogin from "@/assets/solar-login-public.webp";
+import oemUsers from "@/assets/solar-users-list-public.webp";
+import oemDetails from "@/assets/solar-user-list-details-public.webp";
+
+const captures = [
+  [{ src: mobile, alt: "Mobile solar analyzer" }],
+  [{ src: adminDashboard, alt: "Admin dashboard" }, { src: adminLogin, alt: "Admin sign-in" }, { src: adminTariffs, alt: "Tariff management" }, { src: adminAddOem, alt: "OEM onboarding form" }],
+  [{ src: oemUsers, alt: "OEM system variant overview" }, { src: oemDetails, alt: "OEM variant analytics" }, { src: oemLogin, alt: "OEM sign-in" }],
+];
 
 const roles = [
-  { name: "Home user", title: "Understand the energy system", description: "The mobile app brings solar production, battery information and estimated billing into one place." },
-  { name: "Administrator", title: "Manage the platform", description: "The admin portal provides views for users, equipment makers and tariff information." },
-  { name: "Equipment maker", title: "Explore connected users", description: "The OEM portal presents an overview of users and their system variants." },
+  { name: "User", client: "Mobile application", stack: "React Native", detail: "Home users explore their solar production, battery information, billing and notifications.", credit: "My focus: mobile frontend, API integration assistance, testing and documentation." },
+  { name: "Admin", client: "Admin portal", stack: "React.js", detail: "Administrators use a dedicated web portal to manage the platform.", credit: "Collaborative project: this portal is not presented as my personal work." },
+  { name: "OEM", client: "OEM portal", stack: "React.js", detail: "Equipment makers use a dedicated web portal to explore connected users and system variants.", credit: "Collaborative project: this portal is not presented as my personal work." },
 ];
 
 export function SolarRoles() {
   const [active, setActive] = useState(0);
-  return <section className="solar-roles" aria-labelledby="roles-heading">
-    <p className="kicker">ONE SYSTEM / THREE PERSPECTIVES</p>
-    <h2 id="roles-heading">A platform with <em>different users.</em></h2>
-    <p>Choose a role to explore the relationship between the mobile app and the web portals.</p>
-    <div className="solar-roles-grid">
-      <div className="solar-role-buttons" aria-label="SolarIQ roles">{roles.map((role, index) => <button key={role.name} type="button" aria-pressed={active === index} onClick={() => setActive(index)}><span>0{index + 1}</span>{role.name}</button>)}</div>
-      <div className="solar-role-detail" aria-live="polite"><span className="kicker">{roles[active].name}</span><h3>{roles[active].title}</h3><p>{roles[active].description}</p><p>Mobile app / web portals → shared API → data</p></div>
-    </div>
-    <p className="solar-role-credit">My focus was the mobile frontend, with testing, documentation and API integration assistance. Backend and IoT development were collaborative team work.</p>
-  </section>;
+  const role = roles[active];
+  const [capture, setCapture] = useState(0);
+  const screen = captures[active][capture];
+  return (
+    <section className="solar-architecture" aria-labelledby="roles-heading">
+      <div className="architecture-intro"><h2 id="roles-heading">Three interfaces. One system.</h2><p>Explore the logical relationship between SolarIQ’s mobile app, web portals and shared services. This is a system overview, not a deployment diagram.</p></div>
+      <div className="architecture-board">
+        <div className="architecture-clients" aria-label="Explore SolarIQ roles">
+          {roles.map((item, i) => <button type="button" aria-pressed={active === i} key={item.name} onClick={() => { setActive(i); setCapture(0); }}><strong>{item.name}</strong><span>{item.client}</span><small>{item.stack}</small></button>)}
+        </div>
+        <div className="architecture-branches" aria-hidden="true"><span/><span/><span/></div>
+        <div className="architecture-api"><strong>Shared REST API</strong><span>Node.js · Express.js</span></div>
+        <div className="architecture-trunk" aria-hidden="true"/>
+        <div className="architecture-data"><div><strong>MongoDB</strong><span>Application data</span></div><div><strong>Solar / IoT services</strong><span>Energy readings</span></div></div>
+        <p className="architecture-note">Backend and IoT development were completed by teammates.</p>
+      </div>
+      <div className="architecture-role" aria-live="polite"><h3>{role.client}</h3><p>{role.detail}</p><p className="architecture-credit">{role.credit}</p></div>
+      <div className="role-capture">
+        {captures[active].length > 1 && <div className="capture-tabs" aria-label="Select portal screenshot">{captures[active].map((shot, i) => <button type="button" key={shot.alt} aria-pressed={capture === i} onClick={() => setCapture(i)}>{shot.alt}</button>)}</div>}
+        <figure><Image key={screen.alt} src={screen.src} alt={screen.alt} sizes="(max-width: 60rem) 95vw, 65rem" /><figcaption>{screen.alt} · Team project capture</figcaption><ScreenshotViewer shots={captures[active]} index={capture} /></figure>
+      </div>
+    </section>
+  );
 }

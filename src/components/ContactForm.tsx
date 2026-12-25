@@ -87,7 +87,7 @@ export function ContactForm() {
       <button disabled={busy}>{busy ? "Sending…" : "Send your note ↗"}</button>
       <p role="status">{status}</p>
       {draft && <a href={draft}>Open the message in your email app</a>}
-      <p className="contact-privacy">Messages are processed by <a href="https://formsubmit.co/">FormSubmit</a>. Please leave out sensitive information.</p>
+      <noscript><p>JavaScript is required for this form. <a href={`mailto:${site.email}`}>Send an email directly instead.</a></p></noscript><p className="contact-privacy">Messages are processed by <a href="https://formsubmit.co/">FormSubmit</a>. Please leave out sensitive information.</p>
     </form>
   );
 }
