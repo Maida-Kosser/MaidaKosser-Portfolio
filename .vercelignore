@@ -1,3 +1,11 @@
+design-concepts/
 tests/
 README.md
+QUESTIONS.md
+PRODUCT.md
+DESIGN.md
+.impeccable/
 .env*
+.vercel/
+node_modules/
+.next/

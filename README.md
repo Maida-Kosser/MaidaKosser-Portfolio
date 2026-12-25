@@ -1,28 +1,36 @@
 # Maida Kosser portfolio
 
-The static homepage runs directly in a browser. Run `vercel dev` from this directory for the full site with the Node.js contact endpoint. Opening the HTML file directly prepares a draft in the default email app. Only the hosted route submits to FormSubmit.
+Next.js (App Router), TypeScript and plain CSS. Every page is static. The only server code is the contact route.
 
-## Structure
+```bash
+npm install
+npm run dev
+```
 
-- `index.html` contains the semantic page content, project dialogs, credentials and form.
-- `style.css` and `portfolio.js` handle the hero, loader, navigation and theme.
-- `styles/sections.css` and `scripts/sections.js` handle the content sections, filters, dialogs and contribution timeline.
-- `scripts/activity-data.js` contains a dated snapshot of public GitHub contributions. The grid is historical and does not update automatically.
-- `styles/profile.css` and `scripts/profile.js` style the About journey and manage credential previews, zoom and the animated toolkit. Original credential artwork is stored in `assets/credentials/`.
-- `scripts/motion.js` renders the pointer glow and fading canvas trail for fine pointers with motion enabled.
-- `scripts/contact.js` manages validation feedback and submission state.
-- `api/contact.js` validates same-origin JSON and returns an allowlisted payload. The browser submits it directly to the fixed FormSubmit address and checks the provider receipt. The site has no message database. The provider and Gmail process the messages. Throttling is per running instance and resets on a cold start.
-- `assets/` contains the portrait, project captures and skill icons. The Outfit font license is in OFL.txt.
+Use Node 22 or newer. Before releasing, run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. The tests send no email.
 
-## Checks and release
+## Where things are
 
-Run `node --test tests/contact.test.js` with Node 22. These validation tests send no email.
+- `src/content/portfolio.ts` holds all home page copy, projects, jobs and certificates. To add a project, add one entry to `projects`. Its question joins the opening and its panel joins the work section.
+- `src/app/page.tsx` is the home page. `src/app/work/solariq/page.tsx` is the case study.
+- `src/app/globals.css` holds the design tokens and all styles. `DESIGN.md` explains the rules.
+- `src/components/` has the top bar, the contact form and the restock slider. Only the last two run in the browser.
+- `src/app/api/contact/route.ts` checks a message and returns the permitted fields.
+- `src/assets/` holds images and the Mona Sans font, with its licence.
+- `QUESTIONS.md` lists what Maida still needs to confirm.
 
-Deploy from the repository root using Vercel with no framework or build command. The GitHub default branch is frontend. Vercel production tracks frontend with automatic domain assignment. Check the homepage, download link, mobile menu and form after deployment. Confirm a test notification in Gmail before announcing the site.
+## Contact form
 
-The form retains the message and offers an email draft if the endpoint is missing or the provider does not confirm delivery. A timeout can occur after email has arrived. Check the inbox before retrying. Changing the mailbox requires a new FormSubmit activation. Never add SMTP passwords or other credentials to the frontend.
+The browser posts to `/api/contact`, then sends the checked fields to FormSubmit, which emails Gmail. The site stores nothing. Throttling is per running instance and resets on a cold start. If delivery isn't confirmed, the visitor gets a prefilled email draft. A message is never retried automatically, because a timed-out one may already have arrived. Changing the mailbox needs a new FormSubmit activation. Never put mail passwords in this repository.
 
+## Release
+
+Vercel deploys production from the `frontend` branch. `vercel.json` sets the framework to Next.js. Check that the Vercel project has no custom build command or output directory left from the static site.
+
+`NEXT_PUBLIC_SITE_URL` sets the address used for canonical links, the sitemap and link previews. It defaults to `https://maidakosser-portfolio.vercel.app`.
+
+After a release, send one real message through the form and confirm it reaches Gmail.
 
 ## Project media
 
-The store dashboard uses a temporary demo database. SolarIQ shows the original React Native splash component rendered with React Native Web. The 555 sign-in screen, POS catalogue and Phishing Detection homepage are local UI captures. LabLink uses a workflow summary because the public repository did not include screen images. Keep private repository links and real customer records out of public previews.
+SolarIQ screens come from the team's demo video. The recording's tap marker was painted out of the home screen header. The store dashboard uses sample records. Keep private repository links and real customer records out of public images.
