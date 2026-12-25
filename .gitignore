@@ -6,3 +6,13 @@ next-env.d.ts
 .vercel/
 .DS_Store
 Thumbs.db
+
+# Local project captures containing private records or credentials.
+# Only reviewed, redacted derivatives are intended for the public portfolio.
+/src/assets/OEM-Details.png
+/src/assets/OEM-Page.png
+/src/assets/Profile.png
+/src/assets/User-Page.png
+/src/assets/settings.jpg
+/src/assets/bss-customer.png
+/src/assets/lablink-video.mp4
