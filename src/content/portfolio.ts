@@ -93,6 +93,27 @@ export const projects: Project[] = [
     anchor: "project-solar",
   },
   {
+    slug: "matchmaking",
+    name: "Matchmaking by PrimeX",
+    status: "Deployed web application",
+    question: "How can I discover and connect with the right people?",
+    short: "Full-stack web application · PHP & MySQL",
+    color: "#8b2649",
+    on: white,
+    steps: ["Create a profile", "Discover matches", "Start a conversation", "Manage membership"],
+    text: [
+      "A matchmaking platform with separate member and administrator experiences. Members can create profiles, discover matches and exchange messages, while administrators manage accounts, activity and membership records.",
+      "I built the PHP and MySQL application around role-based access, account validation, profile discovery and membership rules. The premium checkout demonstrates the subscription lifecycle without processing real payments.",
+    ],
+    facts: [
+      ["Frontend", "HTML, CSS and JavaScript"],
+      ["Backend", "PHP and MySQL"],
+      ["Hosting", "InfinityFree"],
+      ["Payment flow", "Simulated subscription; no real charge"],
+    ],
+    live: "https://matchmaking-by-primex.free.nf/home.php",
+  },
+  {
     slug: "555-management-system",
     name: "555 Management System",
     question: "How many of these are left?",
@@ -171,8 +192,8 @@ export const projects: Project[] = [
 export const site = {
   name: "Maida Kosser",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://maidakosser-portfolio.vercel.app").replace(/\/$/, ""),
-  title: "Maida Kosser | MERN Stack Developer",
-  description: "Maida Kosser is a Software Engineer and MERN Stack Developer in Gujranwala, Pakistan, focused on frontend, mobile and full-stack applications, testing and documentation.",
+  title: "Maida Kosser | Full-Stack Software Developer",
+  description: "Maida Kosser is a Software Engineer in Gujranwala, Pakistan, building MERN and PHP/MySQL web applications, React Native mobile experiences, and supporting testing and documentation.",
   email: "maidakosser01@gmail.com",
   github: "https://github.com/Maida-Kosser",
   linkedin: "https://www.linkedin.com/in/maida-kosser/",
@@ -204,7 +225,7 @@ export const jobs = [
 
 export const skills: [string, string][] = [
   ["For screens", "React, React Native, Expo, TypeScript, Tailwind CSS."],
-  ["For servers", "Node.js, Express, REST APIs and GraphQL."],
+  ["For servers", "Node.js, Express, PHP and REST APIs."],
   ["For data", "MongoDB, MySQL, SQLite, Firebase."],
   ["Around the work", "Figma, Git, Postman, GitHub Actions, Vercel."],
 ];

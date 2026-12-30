@@ -2,8 +2,8 @@ import Link from "next/link";
 
 const layers = [
   { title: "Front end", tech: "React · React Native", detail: "Interfaces and interaction" },
-  { title: "API layer", tech: "Node.js · Express", detail: "Application logic and integration" },
-  { title: "Data layer", tech: "MongoDB · Firebase", detail: "Persistent application data" },
+  { title: "Application layer", tech: "Node.js · Express · PHP", detail: "Application logic and integration" },
+  { title: "Data layer", tech: "MongoDB · MySQL · Firebase", detail: "Persistent application data" },
 ];
 
 export function EngineeringBlueprint() {
