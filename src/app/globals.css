@@ -1076,3 +1076,38 @@ html[data-theme="dark"] .hero-name em,html[data-theme="dark"] .hero-signature-st
 @media(max-width:44rem){.hero-role{font-size:.65rem;letter-spacing:.07em;}.hero-role-separator{width:.75rem;}.hero-name{font-size:clamp(2.8rem,11vw,4rem);}.lead-copy h1{font-size:clamp(2.25rem,8vw,3.5rem);}.theme-toggle .theme-name{display:inline;}.theme-toggle{font-size:.75rem;padding:.4rem .6rem;min-height:36px;}.story-interactive{margin:.6rem;padding:0;}.mini-demo {padding:.8rem;}.receipt-line{gap:.35rem;}.quantity-stepper button{width:1.7rem;height:2.5rem;}.quantity-stepper output{min-width:1.2rem;}.receipt-line b,.receipt-line strong{font-size:.76rem;}.solar-study-heading {grid-column:1/-1;}.story-selector {grid-template-columns:1fr 1fr;}.url-input-row {flex-wrap:wrap;}.url-input-row input{flex-basis:100%;}.url-input-row button{width:100%;}}
 @media(max-width:24rem){.theme-toggle .theme-name{display:none;}.hero-name{font-size:2.65rem;}.receipt-line{grid-template-columns:1fr auto;}.receipt-line b{grid-column:1/-1;text-align:right;}}
 @media(prefers-reduced-motion:reduce){.blueprint-node:hover,.hero-actions a:hover span{transform:none;}.url-result{animation:none;}}
+
+/* Project workflow artwork: real feature sequences, rather than invented UI captures. */
+.workflow-preview {
+  width: 100%;
+  min-width: 0;
+  border-radius: .8rem;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .9rem;
+}
+.project-image .workflow-preview { height: 100%; }
+.workflow-preview .workflow-name { font-size: clamp(.95rem, 1.5vw, 1.25rem); font-weight: 700; margin: 0; }
+.workflow-preview ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+.workflow-preview li { border: 1px solid currentColor; border-radius: .45rem; padding: .7rem .8rem; display: flex; align-items: center; gap: .45rem; min-height: 2.65rem; font-size: clamp(.78rem, 1.3vw, 1rem); font-weight: 600; line-height: 1.25; }
+.workflow-preview li::before { content: ""; width: .4rem; height: .4rem; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.workflow-preview small { font-size: .72rem; opacity: .95; }
+.detail-capture > .workflow-preview { min-height: 19rem; padding: clamp(1.5rem, 4vw, 4rem); }
+.detail-capture > .workflow-preview li { min-height: 4rem; font-size: clamp(1rem, 2vw, 1.35rem); }
+.story-visual:has(.workflow-preview) { padding: 2.7rem 1.2rem 4rem; }
+.stack-heading { font-size: .9rem; margin: 1.25rem 0 .65rem; font-weight: 700; }
+.mern-stack { margin: 0 0 1.75rem; }
+.secondary-stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--blueprint-line); background: var(--blueprint-paper); border-radius: .7rem; margin-bottom: 2rem; }
+.secondary-stack > div { display:flex; flex-direction:column; gap:.35rem; padding: clamp(.85rem, 2vw, 1.5rem); border-right:1px solid var(--blueprint-line); }
+.secondary-stack > div:last-child { border:0; }
+.secondary-stack strong { font-size:1.05rem; color:var(--blueprint-ink); }
+.secondary-stack span { font-size:.8rem; line-height:1.5; }
+@media(max-width: 44rem) {
+  .secondary-stack { grid-template-columns: 1fr; }
+  .secondary-stack > div { border-right:0; border-bottom:1px solid var(--blueprint-line); }
+  .workflow-preview { gap: .65rem; }
+  .project-image:has(.workflow-preview) { height: auto; min-height: 16rem; }
+  .project-image .workflow-preview { min-height: 13rem; }
+}
