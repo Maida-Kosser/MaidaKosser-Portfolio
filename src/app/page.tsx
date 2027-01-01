@@ -32,12 +32,16 @@ export default function Home() {
       </a>
       <main>
       <div className="project-opening" id="home">
+        <div className="autumn-leaves" aria-hidden="true">
+          {Array.from({ length: 8 }, (_, index) => <span key={index}><svg viewBox="0 0 48 56"><path d="M24 3 28 16 35 10 34 21 44 20 38 28 44 32 32 35 29 45 24 41 19 45 16 35 4 32 10 28 4 20 14 21 13 10 20 16Z" fill="currentColor"/><path d="M24 53V14M24 34 13 25M24 29 34 21" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg></span>)}
+        </div>
+        <svg className="autumn-tree" viewBox="0 0 500 420" aria-hidden="true"><g fill="none" stroke="currentColor" strokeLinecap="round"><path d="M450 0 C410 70 407 139 345 197 S210 268 165 360 M355 186 C290 171 241 128 215 66 M338 203 C274 215 217 208 145 173 M286 228 C255 263 238 305 230 350 M399 111 C354 98 336 65 328 22" strokeWidth="8"/><path d="M234 116 188 92 M190 184 145 134 M256 269 205 271 M340 61 295 43" strokeWidth="3"/></g><g fill="currentColor"><ellipse cx="194" cy="79" rx="34" ry="15" transform="rotate(25 194 79)"/><ellipse cx="159" cy="130" rx="34" ry="16" transform="rotate(45 159 130)"/><ellipse cx="132" cy="177" rx="34" ry="15" transform="rotate(-10 132 177)"/><ellipse cx="215" cy="269" rx="31" ry="14" transform="rotate(-18 215 269)"/><ellipse cx="279" cy="43" rx="35" ry="16" transform="rotate(20 279 43)"/><ellipse cx="313" cy="100" rx="38" ry="17" transform="rotate(42 313 100)"/><ellipse cx="248" cy="170" rx="30" ry="14" transform="rotate(20 248 170)"/></g></svg>
         <TopBar />
         <section className="project-lead">
           <div className="lead-copy">
             <div className="hero-identity"><div className="hero-role"><span className="hero-role-dot" aria-hidden="true"/>FULL-STACK SOFTWARE DEVELOPER <span className="hero-role-separator" aria-hidden="true"/><span className="hero-location">Gujranwala, Pakistan</span></div><span className="hero-name">Maida <em>Kosser</em><span className="hero-signature-star" aria-hidden="true">✳</span></span></div>
             <h1>I build web and mobile software <em>for real workflows.</em></h1>
-            <p>I'm Maida Kosser, a software engineer working with MERN, PHP and MySQL. I build responsive web and mobile applications, from interface design and database integration to testing and documentation.</p>
+            <p>I&apos;m Maida Kosser, a software engineer working with MERN, PHP and MySQL. I build responsive web and mobile applications, from interface design and database integration to testing and documentation.</p>
             <div className="hero-actions"><a href="#stories">Explore My Work <span aria-hidden="true">↗</span></a><Link href="/contact">Let&apos;s Connect</Link><a href={site.resume} download>Download CV</a></div>
           </div>
           <EngineeringBlueprint />

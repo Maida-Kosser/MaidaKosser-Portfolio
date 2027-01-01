@@ -1111,3 +1111,70 @@ html[data-theme="dark"] .hero-name em,html[data-theme="dark"] .hero-signature-st
   .project-image:has(.workflow-preview) { height: auto; min-height: 16rem; }
   .project-image .workflow-preview { min-height: 13rem; }
 }
+
+/* Autumn palette: warm paper, chestnut and restrained copper accents. */
+:root {
+  --ink: #30221e; --white: #fffaf2; --sun: #ead9c4; --night: #30211d;
+  --pale: #f0e3d3; --low: #ead3b7;
+  --blueprint-line: #d7bda4; --blueprint-ink: #603e30;
+  --blueprint-paper: #fff9ef; --blueprint-grid: #a9653912;
+}
+.project-opening { position:relative; background:radial-gradient(ellipse at 85% 15%, #f1d6b6 0, transparent 42%), #f8eee0; }
+.project-opening > :not(.autumn-leaves) { position:relative; }
+.story-shelf, .work-gallery, .work-intro, .services-section { background:#fffaf2; }
+.practice, .profile-teaser, .recommendation-card, .me { background:#f0e2d1; }
+.hero-name em, .hero-signature-star, .project-card-text .kicker { color:#a14e2f; }
+.hero-role-dot { background:#ad623b; box-shadow:0 0 0 4px #ad623b20; }
+.hero-actions a:first-child, .home-contact-button, .profile-teaser-links a { background:#713c2b; color:#fffaf2; }
+.project-image { background:#edddc9; }
+.autumn-leaves { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+.autumn-leaves span { position:absolute; top:-2rem; left:var(--leaf-x); width:var(--leaf-size); aspect-ratio: .7; border-radius:90% 5% 90% 5%; background:var(--leaf-color); opacity:0; animation:autumn-fall var(--leaf-time) linear var(--leaf-delay) infinite; }
+.autumn-leaves span:nth-child(1) { --leaf-x:8%; --leaf-size:12px; --leaf-color:#bc744b; --leaf-time:21s; --leaf-delay:-9s; }
+.autumn-leaves span:nth-child(2) { --leaf-x:25%; --leaf-size:9px; --leaf-color:#ba9453; --leaf-time:24s; --leaf-delay:-17s; }
+.autumn-leaves span:nth-child(3) { --leaf-x:41%; --leaf-size:14px; --leaf-color:#b35c3b; --leaf-time:26s; --leaf-delay:-3s; }
+.autumn-leaves span:nth-child(4) { --leaf-x:55%; --leaf-size:10px; --leaf-color:#a67847; --leaf-time:23s; --leaf-delay:-14s; }
+.autumn-leaves span:nth-child(5) { --leaf-x:68%; --leaf-size:13px; --leaf-color:#be8054; --leaf-time:25s; --leaf-delay:-20s; }
+.autumn-leaves span:nth-child(6) { --leaf-x:79%; --leaf-size:9px; --leaf-color:#b05c3b; --leaf-time:20s; --leaf-delay:-5s; }
+.autumn-leaves span:nth-child(7) { --leaf-x:91%; --leaf-size:12px; --leaf-color:#b58d50; --leaf-time:27s; --leaf-delay:-12s; }
+.autumn-leaves span:nth-child(8) { --leaf-x:96%; --leaf-size:8px; --leaf-color:#b46d4a; --leaf-time:22s; --leaf-delay:-19s; }
+@keyframes autumn-fall { 0% { transform:translate3d(0,-2rem,0) rotate(0deg); opacity:0; } 10% { opacity:.35; } 85% { opacity:.35; } 100% { transform:translate3d(-4rem,105vh,0) rotate(340deg); opacity:0; } }
+html[data-theme="dark"] { --ink:#f8ede0; --white:#241b18; --sun:#403027; --night:#1a1412; --pale:#3b2b24; --low:#634734; --blueprint-line:#775b49; --blueprint-ink:#f1d4b7; --blueprint-paper:#30221d; --blueprint-grid:#efc49a10; }
+html[data-theme="dark"] .project-opening { background:radial-gradient(ellipse at 85% 15%, #513628 0, transparent 45%), #251b17; }
+html[data-theme="dark"] .story-shelf, html[data-theme="dark"] .work-gallery, html[data-theme="dark"] .work-intro, html[data-theme="dark"] .services-section { background:#241b18; }
+html[data-theme="dark"] .practice, html[data-theme="dark"] .profile-teaser, html[data-theme="dark"] .recommendation-card, html[data-theme="dark"] .me { background:#382820; }
+html[data-theme="dark"] .hero-name em, html[data-theme="dark"] .hero-signature-star, html[data-theme="dark"] em { color:#e6a77c; }
+html[data-theme="dark"] .hero-actions a:first-child, html[data-theme="dark"] .home-contact-button { background:#e2aa80; color:#291c16; }
+html[data-theme="dark"] .project-image { background:#3b2b24; }
+@media (prefers-reduced-motion:reduce) { .autumn-leaves { display:none; } }
+
+/* Seasonal details, keeping project screenshots authentic and readable. */
+.autumn-leaves span { background:none; border-radius:0; color:var(--leaf-color); aspect-ratio:auto; }
+.autumn-leaves svg { width:100%; height:auto; display:block; }
+.lead-copy h1 em { color:#a65335; }
+.story-stage { background:#f1e3d1; border-color:#dbc3a7; }
+.story-visual { background:#e6cfb2; }
+.story-selector button { border-color:#cdb196; }
+.story-selector button span, .story-tools { color:#945638; }
+.story-selector button[aria-pressed="true"] { background:#703c2b; border-color:#703c2b; }
+.home-skills, .album-section { background:#f1e4d3; }
+.service-grid article, .album-side button { background:#f8eddf; border-color:#dcc5ad; }
+.service-grid article > span, .recommendation-card > span { color:#a35735; }
+.service-grid p { color:#59463c; }
+.album-card { background:#fffaf2; border-color:#dcc5ad; }
+.album-avatar, .album-side button span { background:#d8aa83; color:#38251d; }
+.back-to-top { background:#70402e; color:#fffaf2; }
+.profile-intro { background:#f3e4d1; }
+.profile-content { background:#fffaf2; }
+.profile-skills div, .education-card { background:#f3e7d8; }
+html[data-theme="dark"] .lead-copy h1 em { color:#e6a77c; }
+html[data-theme="dark"] .story-stage, html[data-theme="dark"] .home-skills, html[data-theme="dark"] .album-section, html[data-theme="dark"] .profile-intro { background:#382820; }
+html[data-theme="dark"] .story-visual, html[data-theme="dark"] .service-grid article, html[data-theme="dark"] .album-card, html[data-theme="dark"] .profile-skills div, html[data-theme="dark"] .education-card { background:#493328; color:#f8ede0; border-color:#775b49; }
+html[data-theme="dark"] .story-selector button[aria-pressed="true"] { background:#d89c70; border-color:#d89c70; color:#281b16; }
+html[data-theme="dark"] .story-selector button span, html[data-theme="dark"] .story-tools { color:#e9bb97; }
+html[data-theme="dark"] .service-grid p { color:#e9d6c4; }
+html[data-theme="dark"] .back-to-top { background:#b8754d; color:#fff; }
+.autumn-tree { position:absolute; z-index:0; pointer-events:none; right:-3rem; top:0; width:min(38vw, 34rem); color:#a45b36; opacity:.12; }
+@media(max-width:60rem) { .autumn-tree { width:65vw; right:-5rem; opacity:.1; } }
+@media(prefers-reduced-motion:no-preference) { .autumn-tree { transform-origin:top right; animation:branch-sway 9s ease-in-out infinite alternate; } }
+@keyframes branch-sway { from { transform:rotate(-1deg); } to { transform:rotate(1deg); } }
+.project-opening > .autumn-tree { position:absolute; }
